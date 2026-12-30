@@ -59,7 +59,7 @@ if ($menu_content && preg_match_all('/<a\b[^>]*>.*?<\/a>/is', $menu_content, $_m
                 <li><a href="<?php echo G5_URL; ?>/member">Members</a></li>
                 <li><a href="<?php echo G5_URL; ?>/member/ready.php">Applicants</a></li>
                 <li><a href="<?php echo G5_URL; ?>/bbs/board.php?bo_table=temp">Log</a></li>
-                <li><a href="<?php echo G5_URL; ?>/timeline">Timeline</a></li>
+                <li><a href="<?php echo G5_URL; ?>/timeline/?tl_table=timeline">Timeline</a></li>
                 <li><a href="<?php echo G5_URL; ?>/shop">Shop</a></li>
                 <li><a href="<?php echo G5_URL; ?>/mypage">My Page</a></li>
                 <li><a href="<?php echo G5_URL; ?>/module/reflammer_wiki/index.php">Wiki</a></li>
