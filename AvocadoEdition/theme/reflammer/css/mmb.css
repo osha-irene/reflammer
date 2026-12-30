@@ -56,7 +56,8 @@
 #load_log_board .data-item:has(> em) > p { grid-column: 2; margin: 0; }
 
 /* Dice are a rendering of stored values, never rolled in the browser. */
-.log-action-box .dice:has(.rf-die), .log-action-box .dice:has(.rf-roll-label),
+/* Override the MMB comment skin's block layout and bottom padding. */
+:is(#load_log_board, #log_list, .log-action-box) .dice:has(> .rf-roll-label),
 .bbs-duel-log .bbs-duel-roll .dice:has(.rf-die) {
     display: flex;
     flex: 0 1 auto;
@@ -67,8 +68,19 @@
     min-width: 0;
     white-space: normal;
 }
+:is(#load_log_board, #log_list, .log-action-box) .dice:has(> .rf-roll-label) {
+    padding-bottom: 0;
+    column-gap: 10px;
+}
+.log-action-box > .dice > .rf-die {
+    flex: none;
+    gap: 5px;
+    font-size: 14px;
+}
+.log-action-box > .dice > .rf-die b { width: 1ch; text-align: center; }
 .rf-roll-label, .rf-total, .bbs-duel-heading { font: 600 14px var(--rf-serif); }
 .rf-total { margin-inline-start: auto; }
+.log-action-box > .dice > .rf-total { margin-inline-start: 0; white-space: nowrap; }
 .rf-die {
     color: var(--rf-ink);
     display: inline-flex;
