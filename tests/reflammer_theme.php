@@ -143,7 +143,7 @@ foreach ([[0,0],[0,1],[1,0],[1,1]] as [$body,$head]) {
     $profile['ch']['ch_body'] = $body ? 'body.svg' : '';
     $profile['ch']['ch_head'] = $head ? 'head.svg' : '';
     $detail = render_rf($viewer,$profile);
-    check_rf(!str_contains($detail,'id="character_body"') && substr_count($detail,'id="character_head"') === $head, 'Portrait combination');
+    check_rf(substr_count($detail,'id="character_body"') === $body && substr_count($detail,'id="character_head"') === $head, 'Portrait combination');
     foreach (['rf-prefect','0 / 5','5 / 5','— / 5','한마디','17세','171cm','남성','data-side="2"','extra-hook','info-hook','bag-hook','relation-hook'] as $needle) {
         check_rf(str_contains($detail,$needle), 'Missing detail '.$needle);
     }

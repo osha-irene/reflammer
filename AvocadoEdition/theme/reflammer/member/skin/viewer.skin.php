@@ -14,7 +14,7 @@ if (!isset($viewer_tools) || !is_array($viewer_tools)) {
     $viewer_tools = array();
 }
 $has_bag = !empty($article['ad_use_title']) || !empty($article['ad_use_inven']) || (trim($viewer_bag) !== '');
-$has_visual = !empty($article['ad_use_head']) && !empty($ch['ch_head']);
+$has_visual = (!empty($article['ad_use_body']) && !empty($ch['ch_body'])) || (!empty($article['ad_use_head']) && !empty($ch['ch_head']));
 $mv_allowed = array('info', 'relation');
 if ($has_bag) {
     $mv_allowed[] = 'bag';
@@ -78,9 +78,10 @@ if (!empty($article['ad_use_title'])) {
         }
     }
 }
+$rf_body = !empty($article['ad_use_body']) && !empty($ch['ch_body']);
 $rf_head = !empty($article['ad_use_head']) && !empty($ch['ch_head']);
 $rf_portrait = static function () use ($ch) {
-    echo '<div id="character_head"><img src="'.htmlspecialchars($ch['ch_head'], ENT_QUOTES).'" alt="캐릭터 두상"></div>';
+    echo '<div id="character_head"><img src="'.htmlspecialchars($ch['ch_head'], ENT_QUOTES).'" alt="캐릭터 흉상"></div>';
 };
 $mv_name = (!empty($article['ad_use_name'])) ? (string)($ch['ch_name'] ?? '') : '';
 $mv_meta_parts = array();
@@ -119,7 +120,12 @@ $mv_has_profile = ($mv_voice !== '' || $mv_name !== '' || !empty($mv_meta_parts)
     <?php if ($has_visual) { ?>
     <div class="mv-visual">
         <div class="visual-area">
-            <?php if ($rf_head) { $rf_portrait(); } ?>
+            <?php if ($rf_body) { ?>
+                <div id="character_body">
+                    <img class="rf-body-backdrop" src="<?php echo htmlspecialchars($ch['ch_body'], ENT_QUOTES); ?>" alt="" aria-hidden="true">
+                    <img class="rf-body-main" src="<?php echo htmlspecialchars($ch['ch_body'], ENT_QUOTES); ?>" alt="캐릭터 전신">
+                </div>
+            <?php } elseif ($rf_head) { $rf_portrait(); } ?>
         </div>
     </div>
     <?php } ?>
