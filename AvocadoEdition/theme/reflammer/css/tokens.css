@@ -1,5 +1,5 @@
 /* Shared only by selected Reflammer slots. The active site preset owns the colours. */
-body {
+:root {
     --rf-ink: var(--d-color_default, #493b2f);
     --rf-paper: var(--d-box_style, #f7f0e0);
     --rf-light: var(--d-input_bak, #faf4e7);
@@ -8,11 +8,26 @@ body {
     --rf-walnut: var(--d-header_background-1, #504238);
     --rf-accent: var(--d-color_point, #65503d);
     --rf-soft: var(--d-log_action_box-1, #efe4cf);
+    --rf-primary: var(--d-btn_point-1, var(--rf-accent));
+    --rf-on-primary: var(--d-btn_point, var(--rf-light));
+    --rf-link: var(--d-mmb_link, var(--rf-accent));
+    --rf-link-hover: var(--rf-ink);
+    --rf-scroll-track: var(--rf-soft);
+    --rf-scroll-thumb: var(--rf-brass);
+    --rf-scroll-hover: var(--rf-accent);
+    --rf-scroll-active: var(--rf-primary);
     --rf-shadow: 0 4px 12px rgb(76 56 39 / 10%);
     --rf-serif: "Noto Serif KR", "Batang", "AppleMyungjo", serif;
     --rf-sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
-:is(#main_notice_box, #main_login_box, .world-content h2, #content_body h2, #character_profile.rf-profile .tab-box > h3)::before {
+@supports (color: color-mix(in srgb, black, white)) {
+    :root {
+        --rf-link-hover: color-mix(in srgb, var(--rf-link) 30%, var(--rf-ink));
+        --rf-scroll-track: color-mix(in srgb, var(--rf-soft) 90%, var(--rf-brass));
+        --rf-scroll-hover: color-mix(in srgb, var(--rf-brass) 45%, var(--rf-accent));
+    }
+}
+:is(#main_notice_box, #main_login_box, .world-content h2, #content_body h2, #character_profile.rf-profile .tab-box > h3, .rw-shell .rw-categories > h2, .rw-shell .rw-results > h2)::before {
     content: "";
     display: inline-block;
     width: 1em;

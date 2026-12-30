@@ -1,0 +1,46 @@
+/* Content links only. Navigation, buttons, tags and attachment controls retain their own styles. */
+#body :is(.original_comment_area, #bo_v_con, #bo_vc > article > p, #content_body, .notice-widget-body, .world-content, .rw-content)
+    a[href]:not(:where(.ui-btn, [role="button"], .world-menu *, .link_hash_tag, .log_link_tag, .member_call, :has(> img:only-child))):is(:link, :visited) {
+    color: var(--rf-link);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    text-decoration-thickness: 1px;
+}
+#body :is(.original_comment_area, #bo_v_con, #bo_vc > article > p, #content_body, .notice-widget-body, .world-content, .rw-content)
+    a[href]:not(:where(.ui-btn, [role="button"], .world-menu *, .link_hash_tag, .log_link_tag, .member_call, :has(> img:only-child))):is(:hover, :active) {
+    color: var(--rf-link-hover);
+    text-decoration-thickness: 2px;
+}
+
+/* Do not create scroll regions. Leave hidden scrollbars and OS high-contrast defaults alone. */
+@media (forced-colors: none) {
+    @supports not selector(::-webkit-scrollbar) {
+        :is(html, .world-content, .world-menu, .rw-categories, .rw-list,
+            #character_profile.rf-profile .tab-box-group, #mv_bag_area :is(.rm-pet-grid, .title-list),
+            #log_list, #load_log_board, .ajax-list-box, #shop_page #item_info,
+            #inven_popup_viewer, #mv_relation_area .rm-modal-dialog) {
+            scrollbar-color: var(--rf-scroll-hover) var(--rf-scroll-track);
+            scrollbar-width: thin;
+        }
+    }
+    @supports selector(::-webkit-scrollbar) {
+        :is(html, .world-content, .world-menu, .rw-categories, .rw-list,
+            #character_profile.rf-profile .tab-box-group, #mv_bag_area :is(.rm-pet-grid, .title-list),
+            #log_list, #load_log_board, .ajax-list-box, #shop_page #item_info,
+            #inven_popup_viewer, #mv_relation_area .rm-modal-dialog) {
+            /* Non-auto standard values override the pseudo-elements in Chromium. */
+            scrollbar-color: auto;
+            scrollbar-width: auto;
+            &::-webkit-scrollbar { width: 10px; height: 10px; }
+            &::-webkit-scrollbar-track { background: var(--rf-scroll-track); box-shadow: none; }
+            &::-webkit-scrollbar-thumb {
+                background: var(--rf-scroll-thumb);
+                border: 1px solid var(--rf-scroll-hover);
+                border-radius: 4px;
+                box-shadow: none;
+            }
+            &::-webkit-scrollbar-thumb:hover { background: var(--rf-scroll-hover); }
+            &::-webkit-scrollbar-thumb:active { background: var(--rf-scroll-active); }
+        }
+    }
+}

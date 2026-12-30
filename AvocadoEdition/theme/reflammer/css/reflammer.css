@@ -153,6 +153,26 @@ body :is(a, button, input, select, textarea, summary):focus-visible {
 }
 #no_design_main #main_login_box::after { content: "Login"; }
 #no_design_main #main_login_box:has(.logined-skin-basic)::after { content: "My Character"; }
+#body #main_login_box .logined-skin-basic .ui-btn:not(:is(.point, .admin, .etc, .disable)) {
+    color: var(--d-btn_default, var(--rf-ink));
+    background-color: var(--d-btn_default-1, var(--rf-light));
+    border-color: var(--d-btn_default-2, var(--rf-line));
+}
+#body #main_login_box .logined-skin-basic .ui-btn.point:not(.disable) {
+    color: var(--rf-on-primary);
+    background-color: var(--rf-primary);
+    border-color: var(--d-btn_point-2, var(--rf-walnut));
+}
+#body #main_login_box .logined-skin-basic .ui-btn:not(:is(.point, .admin, .etc, .disable)):is(:hover, :focus-visible) {
+    color: var(--d-btn_default-3, var(--rf-on-primary));
+    background-color: var(--d-btn_default-4, var(--rf-primary));
+    border-color: var(--d-btn_default-5, var(--rf-walnut));
+}
+#body #main_login_box .logined-skin-basic .ui-btn.point:not(.disable):is(:hover, :focus-visible) {
+    color: var(--d-btn_point-3, var(--rf-on-primary));
+    background-color: var(--d-btn_point-4, var(--rf-walnut));
+    border-color: var(--d-btn_point-5, var(--rf-walnut));
+}
 #body #no_design_main :is(#main_banner_box, #main_copyright_box) {
     font-size: 12px;
     padding: 10px;

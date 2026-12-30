@@ -134,13 +134,18 @@
     height: 52px;
     place-items: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--rf-light), var(--rf-brass) 60%, var(--rf-line));
+    background: linear-gradient(135deg, var(--rf-walnut), var(--rf-ink) 72%);
     border: 1px solid var(--rf-brass);
-    outline: 1px solid var(--rf-accent);
-    outline-offset: -5px;
-    box-shadow: inset 1px 2px 2px #fff9, inset -2px -3px 4px #4833184a, 0 2px 3px #493b2f22;
+    box-shadow: inset 0 0 0 3px var(--rf-walnut), inset 0 0 0 4px var(--rf-brass),
+        inset 2px 3px 7px #0006, var(--rf-shadow);
 }
-.rf-seal::before { content: ""; width: 31px; height: 31px; background: var(--rf-accent); mask: var(--rf-symbol) center/contain no-repeat; }
+.rf-seal::before {
+    content: "";
+    width: 31px;
+    height: 31px;
+    background: linear-gradient(145deg, var(--rf-light), var(--rf-brass) 78%);
+    mask: var(--rf-symbol) center / contain no-repeat;
+}
 .rf-spark { --rf-symbol: url(../assets/spark.svg); }
 .rf-eye { --rf-symbol: url(../assets/eye.svg); }
 .rf-fire { --rf-symbol: url(../assets/fire.svg); }

@@ -99,7 +99,13 @@
     background: linear-gradient(135deg, var(--rf-light), var(--rf-soft));
     box-shadow: inset 1px 1px 2px #fff9, 0 2px 2px #493b2f26;
 }
-.rf-d2 i { color: var(--rf-accent); outline: 1px solid var(--rf-brass); outline-offset: -4px; }
+.rf-d2 i {
+    color: var(--rf-light);
+    border-color: var(--rf-accent);
+    background: linear-gradient(145deg, var(--rf-walnut), var(--rf-ink));
+    box-shadow: inset 0 0 0 2px var(--rf-brass), inset 0 0 0 3px var(--rf-line),
+        inset 3px 4px 5px #0006, 0 2px 2px #493b2f26;
+}
 .rf-die i::before { content: ""; width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
 .rf-die [data-roll="2"]::before { background: none; box-shadow: -5px -5px, 5px 5px; }
 .rf-d2 [data-roll="2"]::before { box-shadow: -3px -3px, 3px 3px; }
@@ -125,8 +131,30 @@
     clip-path: polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%);
 }
 .bbs-duel-log .bbs-duel-combatants .bbs-duel-portrait img { clip-path: inherit; }
-.bbs-duel-log .bbs-duel-portrait:not(:has(img)), .bbs-duel-log .bbs-duel-combatants:not(:has(.bbs-duel-side :is(img,span))) .bbs-duel-side { display: none; }
+.bbs-duel-log .bbs-duel-combatants .bbs-duel-portrait:not(:has(img))::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background: var(--rf-soft);
+    clip-path: inherit;
+}
+.bbs-duel-log .bbs-duel-combatants:not(:has(.bbs-duel-side :is(img,span))) .bbs-duel-side { display: none; }
 .bbs-duel-log .bbs-duel-combatant { overflow-wrap: anywhere; }
+@supports (grid-template-rows: subgrid) {
+    .bbs-duel-log .bbs-duel-combatants:has(.rf-score) > .bbs-duel-combatant {
+        display: grid;
+        grid-row: 1 / span 5;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        align-items: start;
+    }
+    .bbs-duel-log .bbs-duel-combatant > .bbs-duel-side { grid-row: 1; }
+    .bbs-duel-log .bbs-duel-combatant > .bbs-duel-portrait { grid-row: 2; }
+    .bbs-duel-log .bbs-duel-combatant > .bbs-duel-name { grid-row: 3; }
+    .bbs-duel-log .bbs-duel-combatant > .bbs-duel-hp { grid-row: 4; }
+    .bbs-duel-log .bbs-duel-combatant > .bbs-duel-roll { grid-row: 5; }
+    .bbs-duel-log .bbs-duel-combatants > .rf-score { grid-column: 2; grid-row: 1 / span 5; }
+}
 .bbs-duel-log .bbs-duel-roll .dice { flex-wrap: wrap; max-width: 100%; }
 .bbs-duel-log .bbs-duel-roll > span { min-width: 0; max-width: 100%; }
 .bbs-duel-log .bbs-duel-result { border-top: 1px solid var(--rf-line); font-size: 14px; }
