@@ -100,7 +100,9 @@ if (!empty($result['replies']) && !empty($timeline_skin_path) && file_exists($ti
         $html .= '<div class="tl-content">'.$reply_content.'</div>';
         $html .= $extra_html;
         $html .= '<div class="tl-actions">';
-        $html .= '<button type="button" class="tl-action reply" onclick="showInlineReply('.$reply['wr_id'].', \''.addslashes(h($reply_name)).'\')"><i class="material-icons" aria-hidden="true">chat_bubble</i></button>';
+        if ($can_write) {
+            $html .= '<button type="button" class="tl-action reply" onclick="showInlineReply('.$reply['wr_id'].', \''.addslashes(h($reply_name)).'\')"><i class="material-icons" aria-hidden="true">chat_bubble</i></button>';
+        }
         $html .= '<button type="button" class="tl-action like'.$has_liked.'" onclick="toggleLike('.$reply['wr_id'].', this)"><i class="material-icons" aria-hidden="true">favorite</i> <span class="tl-action-count">'.($reply['wr_like_count'] > 0 ? $reply['wr_like_count'] : '').'</span></button>';
         $html .= '</div>';
         $html .= '</div></div>';

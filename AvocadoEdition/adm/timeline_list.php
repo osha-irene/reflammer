@@ -148,6 +148,7 @@ $colspan = 13;
             <select name="tl_write_level[<?php echo $i; ?>]" id="tl_write_level_<?php echo $i; ?>" class="frm_input">
                 <option value="1"<?php echo get_selected($row['tl_write_level'], 1); ?>>모든 사용자</option>
                 <option value="2"<?php echo get_selected($row['tl_write_level'], 2); ?>>운영자만</option>
+                <option value="3"<?php echo get_selected($row['tl_write_level'], 3); ?>>지정 캐릭터만</option>
             </select>
         </td>
         <td>

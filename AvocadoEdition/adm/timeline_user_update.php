@@ -38,13 +38,30 @@ switch ($action) {
     case 'write_level':
         // 쓰기 권한 변경
         $tl_write_level = ses($_POST, 'tl_write_level', 1, 'int');
-        if (!in_array($tl_write_level, array(1, 2))) $tl_write_level = 1;
+        if (!in_array($tl_write_level, array(1, 2, 3), true)) alert('쓰기 권한이 올바르지 않습니다.');
         
         sql_query("UPDATE {$g5['timeline_table']} SET tl_write_level = '{$tl_write_level}' WHERE tl_table = '{$tl_table}'");
         
         goto_url($return_url);
         break;
         
+    case 'writer':
+        $expected = get_session('tl_writer_token');
+        $ch_id = ses($_POST, 'ch_id', 0, 'int');
+        if (!$expected || !hash_equals($expected, ses($_POST, 'writer_token', ''))
+            || (int)$timeline['tl_write_level'] !== 3 || $ch_id <= 0
+            || !isset($_POST['allow']) || !in_array($_POST['allow'], array('0', '1'), true)) {
+            alert('잘못된 권한 변경 요청입니다.');
+        }
+        $allow = (int)$_POST['allow'];
+        $table = sql_escape_string($timeline['tl_table']);
+        if (!sql_query("UPDATE {$g5['timeline_user_table']} SET tu_can_write = '{$allow}'
+                         WHERE tl_table = '{$table}' AND ch_id = '{$ch_id}'", false)) {
+            alert('권한을 변경하지 못했습니다. DB 점검에서 컬럼을 확인하세요.');
+        }
+        goto_url($return_url);
+        break;
+
     case 'remove':
         // 단일 사용자 제거
         $ch_id = ses($_REQUEST, 'ch_id', 0, 'int');

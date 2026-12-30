@@ -1053,7 +1053,7 @@ function count_timeline_users($tl_table) {
 
 /**
  * 타임라인 글 작성 권한 확인
- * tl_write_level: 1=모든 사용자, 2=운영자만
+ * tl_write_level: 1=모든 사용자, 2=운영자만, 3=지정 캐릭터만
  * 사용자가 등록되어 있으면 등록된 사용자 기반, 없으면 회원 레벨 기반
  * 
  * @param array $timeline 타임라인 설정
@@ -1064,7 +1064,18 @@ function count_timeline_users($tl_table) {
 function can_write_timeline($timeline, $ch_id, $is_admin = '') {
     global $g5, $member;
     
-    // 관리자는 항상 쓰기 가능
+    // 지정 모드는 운영자도 현재 선택한 본인 캐릭터의 권한만 사용한다.
+    if ((int)ses($timeline, 'tl_write_level', 1) === 3) {
+        $mb_id = ses($member, 'mb_id', '');
+        if (!$mb_id || !$ch_id || empty($timeline['tl_table'])) return false;
+        foreach (get_my_timeline_users($timeline['tl_table'], $mb_id) as $user) {
+            if ((int)$user['ch_id'] === (int)$ch_id) {
+                return $user['ch_state'] === '승인' && (int)ses($user, 'tu_can_write', 0) === 1;
+            }
+        }
+        return false;
+    }
+
     if ($is_admin) {
         return true;
     }
@@ -1228,7 +1239,8 @@ function get_timeline_read_level_label($level) {
 function get_timeline_write_level_label($level) {
     $labels = array(
         1 => '모든 사용자',
-        2 => '운영자만'
+        2 => '운영자만',
+        3 => '지정 캐릭터만'
     );
     return isset($labels[$level]) ? $labels[$level] : $labels[1];
 }

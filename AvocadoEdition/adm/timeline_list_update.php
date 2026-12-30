@@ -25,6 +25,7 @@ if ($_POST['act_button'] == "선택수정") {
         $tl_skin_k = ses($_POST['tl_skin'], $k, '', 'string');
         $tl_read_level_k = ses($_POST['tl_read_level'], $k, 1, 'int');
         $tl_write_level_k = ses($_POST['tl_write_level'], $k, 1, 'int');
+        if (!in_array($tl_write_level_k, array(1, 2, 3), true)) alert('쓰기 권한이 올바르지 않습니다.');
         $tl_image_count_k = ses($_POST['tl_image_count'], $k, 4, 'int');
         $tl_content_max_k = ses($_POST['tl_content_max'], $k, 500, 'int');
         $tl_write_point_k = ses($_POST['tl_write_point'], $k, 0, 'int');

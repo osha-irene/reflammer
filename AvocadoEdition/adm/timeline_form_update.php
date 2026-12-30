@@ -20,8 +20,8 @@ $tl_read_level = ses($_POST, 'tl_read_level', 1, 'int');
 $tl_write_level = ses($_POST, 'tl_write_level', 1, 'int');
 // tl_read_level: 1=전체, 2=회원, 3=사용자, 10=운영자
 if (!in_array($tl_read_level, array(1, 2, 3, 10))) $tl_read_level = 1;
-// tl_write_level: 1=모든 사용자, 2=운영자만
-if (!in_array($tl_write_level, array(1, 2))) $tl_write_level = 1;
+// tl_write_level: 1=모든 사용자, 2=운영자만, 3=지정 캐릭터만
+if (!in_array($tl_write_level, array(1, 2, 3), true)) alert('쓰기 권한이 올바르지 않습니다.');
 $tl_use_image = ses($_POST, 'tl_use_image', 1, 'int');
 $tl_image_count = ses($_POST, 'tl_image_count', 4, 'int');
 $tl_image_width = ses($_POST, 'tl_image_width', 600, 'int');

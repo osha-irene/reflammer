@@ -62,7 +62,9 @@ var tlConfig = {
     <a href="./profile.php?tl_table=<?php echo $tl_table; ?>&ch_id=<?php echo $my_ch_id; ?>" class="tl-back-btn">프로필</a>
 <?php } ?>
 <?php if ($is_admin) { ?>
+    <?php if ($can_write) { ?>
     <a href="./script_write.php?tl_table=<?php echo $tl_table; ?>" class="tl-back-btn" onclick="return openScriptWrite(this.href);" style="left:58px;">공지</a>
+    <?php } ?>
     <a href="./theme_vars.php?tl_table=<?php echo $tl_table; ?>" class="tl-back-btn" style="left:<?php echo ($my_ch_id&&$can_write) ? '101px' : '5px'; ?>;">테마</a>
 <?php } ?>
 
@@ -74,6 +76,8 @@ var tlConfig = {
     
     if ($can_write && file_exists($timeline_skin_path.'/write.skin.php')) {
         include($timeline_skin_path.'/write.skin.php');
+    } elseif ((int)$timeline['tl_write_level'] === 3 && count($my_timeline_users) > 1) {
+        include __DIR__.'/_dm_account_switch.inc.php';
     } ?>
     
     <!-- 새 글 알림 바 -->

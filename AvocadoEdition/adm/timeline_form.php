@@ -199,6 +199,7 @@ $frm_submit .= '</div>';
                 <select name="tl_write_level" id="tl_write_level" class="frm_input">
                     <option value="1"<?php echo ($timeline['tl_write_level'] == 1) ? ' selected' : ''; ?>>모든 사용자</option>
                     <option value="2"<?php echo ($timeline['tl_write_level'] == 2) ? ' selected' : ''; ?>>운영자만</option>
+                    <option value="3"<?php echo ($timeline['tl_write_level'] == 3) ? ' selected' : ''; ?>>지정 캐릭터만</option>
                 </select>
                 <span class="frm_info">등록된 사용자 중 글을 작성할 수 있는 권한 (사용자가 없으면 모든 회원이 쓰기 가능)</span>
             </td>

@@ -18,6 +18,10 @@ if (!$is_member || !$my_ch_id) {
     echo json_encode($result);
     exit;
 }
+if ((int)$timeline['tl_write_level'] === 3 && !$can_write) {
+    echo json_encode(array('success' => false, 'message' => '이 캐릭터는 쓰기 권한이 없습니다.'));
+    exit;
+}
 
 $comment_id = ses($_POST, 'comment_id', 0, 'int');
 if (!$comment_id) {

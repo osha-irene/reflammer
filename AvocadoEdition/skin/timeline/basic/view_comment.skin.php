@@ -137,7 +137,9 @@ for ($index = 0; $index < count($comments); $index++) {
                 <div class="tl-menu">
                     <button type="button" class="tl-menu-btn" onclick="toggleMenu(this)">⋮</button>
                     <div class="tl-dropdown">
+                        <?php if (!empty($GLOBALS['can_write'])) { ?>
                         <button type="button" onclick="openEditPost(<?php echo $comment_id; ?>)">수정</button>
+                        <?php } ?>
                         <?php if ($is_delete) { ?>
                         <button type="button" onclick="deleteComment(<?php echo $comment_id; ?>, <?php echo $list_item['wr_id']; ?>)">삭제</button>
                         <?php } ?>
@@ -189,7 +191,7 @@ for ($index = 0; $index < count($comments); $index++) {
             <?php } ?>
             
             <div class="tl-actions">
-                <button type="button" class="tl-action reply" onclick="showInlineReply(<?php echo $comment_id; ?>, '<?php echo addslashes(h($ch_name)); ?>')">
+                <button type="button" class="tl-action reply" <?php if (empty($GLOBALS['can_write'])) echo 'disabled'; ?> onclick="showInlineReply(<?php echo $comment_id; ?>, '<?php echo addslashes(h($ch_name)); ?>')">
                     <i class="material-icons" aria-hidden="true">chat_bubble</i> <span>답글</span>
                 </button>
                 <button type="button" class="tl-action like<?php echo $has_liked; ?>" onclick="toggleLike(<?php echo $comment_id; ?>, this)">
@@ -198,6 +200,7 @@ for ($index = 0; $index < count($comments); $index++) {
             </div>
             
             <?php 
+            if (!empty($GLOBALS['can_write'])) {
             $reply_form_id = $comment_id;
             $reply_to_name = $ch_name;
             $parent_id = $list_item['wr_id'];
@@ -216,7 +219,7 @@ for ($index = 0; $index < count($comments); $index++) {
                     <button type="button" class="tl-btn tl-btn-primary" onclick="submitInlineReply(<?php echo $list_item['wr_id']; ?>, <?php echo $comment_id; ?>)">답글</button>
                 </div>
             </div>
-            <?php } ?>
+            <?php } } ?>
         </div>
     </div>
     <?php } // end fallback ?>

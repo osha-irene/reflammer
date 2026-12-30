@@ -22,7 +22,7 @@ $wr_script = $is_script ? 1 : 0;
 $content = render_timeline_content($row['wr_content'], $tl_table, $wr_script);
 $time_ago = get_time_ago($row['wr_datetime']);
 $datetime = date('Y-m-d H:i:s', strtotime($row['wr_datetime']));
-$is_comment_write = ($member['mb_level'] >= $timeline['tl_write_level']);
+$is_comment_write = !empty($GLOBALS['can_write']);
 
 // 스레드 뷰 관련 변수
 $is_thread_view = !empty($row['is_thread_view']);

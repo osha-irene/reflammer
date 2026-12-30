@@ -27,7 +27,7 @@ echo '<!-- view_comment.php DEBUG: is_thread_view='.($list_item['is_thread_view'
 // === 디버그 끝 ===
 
 // 댓글 작성 권한
-$is_comment_write = ($member['mb_level'] >= $timeline['tl_write_level']);
+$is_comment_write = !empty($GLOBALS['can_write']);
 
 // 스레드 뷰 관련 변수
 $is_thread_view = !empty($list_item['is_thread_view']);

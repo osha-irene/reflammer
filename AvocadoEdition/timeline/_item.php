@@ -26,7 +26,9 @@ $is_mine = ($post['ch_id'] == $character['ch_id']);
             <div class="tl-menu">
                 <button type="button" class="tl-menu-btn" onclick="toggleMenu(this)">⋮</button>
                 <div class="tl-dropdown">
+                    <?php if (!empty($GLOBALS['can_write'])) { ?>
                     <button type="button" onclick="openEditPost(<?php echo $post['wr_id']; ?>)">수정</button>
+                    <?php } ?>
                     <button type="button" onclick="deletePost(<?php echo $post['wr_id']; ?>)">삭제</button>
                 </div>
             </div>

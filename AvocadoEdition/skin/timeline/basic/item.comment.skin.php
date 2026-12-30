@@ -87,6 +87,7 @@ $wr_dice2 = ses($log_comment, 'wr_dice2', 0, 'int');
         
         <!-- 인라인 답글 폼 -->
         <?php 
+        if (!empty($GLOBALS['can_write'])) {
         $reply_form_id = $comment_id;
         $reply_to_name = $ch_name;
         $parent_id = $list_item['wr_id'];
@@ -105,6 +106,6 @@ $wr_dice2 = ses($log_comment, 'wr_dice2', 0, 'int');
                 <button type="button" class="tl-btn tl-btn-primary" onclick="submitInlineReply(<?php echo $list_item['wr_id']; ?>, <?php echo $comment_id; ?>)">답글</button>
             </div>
         </div>
-        <?php } ?>
+        <?php } } ?>
     </div>
 </div>

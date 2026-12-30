@@ -163,7 +163,7 @@ $write['wr_parent'] > 0   // 댓글 ($write['wr_parent'] 가 원글 wr_id)
 ### 3.1 권한
 
 - 읽기 `tl_read_level` (`can_view_timeline`): `1`=전체, `2`=회원, `3`=사용자(등록 캐릭터 또는 같은 `mb_id`의 등록 캐릭터), `10`=운영자(`super`).
-- 쓰기 `tl_write_level` (`can_write_timeline`): `super` 항상. 등록자 0명이면 모든 회원. 그 외 이 `ch_id` 또는 같은 `mb_id`의 등록 캐릭터. 그다음 `1`=허용 사용자, `2`=`super`/`group`만.
+- 쓰기 `tl_write_level` (`can_write_timeline`): `3`=지정 캐릭터만. 운영자 포함 본인 소유·승인·등록된 활성 캐릭터의 `tu_can_write=1` 필요. 기본값 0. 기존 모드는 관리자 항상 허용. 등록자 0명이면 모든 회원. 그 외 이 `ch_id` 또는 같은 `mb_id`의 등록 캐릭터. 그다음 `1`=허용 사용자, `2`=`super`/`group`만.
 
 ### 3.2 활성 캐릭터
 

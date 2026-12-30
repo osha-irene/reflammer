@@ -71,6 +71,11 @@ $result = sql_query($sql);
 
 $qstr = '&amp;tl_table='.urlencode($tl_table).'&amp;sfl='.$sfl.'&amp;stx='.urlencode($stx);
 $read_level = ses($timeline, 'tl_read_level', 1, 'int');
+$writer_token = get_session('tl_writer_token');
+if (!$writer_token) {
+    $writer_token = bin2hex(random_bytes(32));
+    set_session('tl_writer_token', $writer_token);
+}
 $write_level = ses($timeline, 'tl_write_level', 1, 'int');
 ?>
 
@@ -95,7 +100,7 @@ $write_level = ses($timeline, 'tl_write_level', 1, 'int');
     <div class="info_row">
         <span class="label">등록 사용자:</span>
         <strong><?php echo count($timeline_users); ?></strong>명
-        <?php if (count($timeline_users) == 0) { ?>
+        <?php if ($write_level != 3 && count($timeline_users) == 0) { ?>
         <span style="color:#888;">(제한 없음 - 모든 회원 쓰기 가능)</span>
         <?php } ?>
     </div>
@@ -122,9 +127,12 @@ $write_level = ses($timeline, 'tl_write_level', 1, 'int');
             <select name="tl_write_level" class="level_select" onchange="this.form.submit()">
                 <option value="1"<?php echo $write_level == 1 ? ' selected' : ''; ?>>모든 사용자</option>
                 <option value="2"<?php echo $write_level == 2 ? ' selected' : ''; ?>>운영자만</option>
+                <option value="3"<?php echo $write_level == 3 ? ' selected' : ''; ?>>지정 캐릭터만</option>
             </select>
         </form>
-        <span style="color:#888; font-size:12px;">(사용자가 등록된 경우에만 적용)</span>
+        <?php if ($write_level == 3) { ?>
+        <p>캐릭터를 등록한 뒤 쓰기 권한을 부여하세요. 허용된 캐릭터가 없으면 모두 읽기 전용입니다. 프로필을 유지하려면 사용자 제거 대신 권한 회수를 선택하세요.</p>
+        <?php } ?>
     </div>
     
     <?php if (count($timeline_users) > 0) { ?>
@@ -133,7 +141,19 @@ $write_level = ses($timeline, 'tl_write_level', 1, 'int');
         <?php foreach ($timeline_users as $u) { ?>
         <span class="user_item">
             <?php echo h(ses($u, 'ch_name', 'Unknown')); ?>
-            <a href="./timeline_user_update.php?tl_table=<?php echo h($tl_table); ?>&amp;action=remove&amp;ch_id=<?php echo $u['ch_id']; ?>&amp;token=<?php echo $token; ?>" onclick="return confirm('이 사용자를 제거하시겠습니까?');" title="제거">✕</a>
+            <?php if ($write_level == 3 && !isset($u['tu_can_write'])) { ?>
+                <a href="./db_check.php">DB 점검에서 쓰기 권한 컬럼 추가 필요</a>
+            <?php } elseif ($write_level == 3) { ?>
+                <form method="post" action="./timeline_user_update.php">
+                    <input type="hidden" name="action" value="writer">
+                    <input type="hidden" name="writer_token" value="<?php echo h($writer_token); ?>">
+                    <input type="hidden" name="tl_table" value="<?php echo h($tl_table); ?>">
+                    <input type="hidden" name="ch_id" value="<?php echo (int)$u['ch_id']; ?>">
+                    <?php echo $u['tu_can_write'] ? '쓰기 허용' : '읽기 전용'; ?>
+                    <button type="submit" class="btn" name="allow" value="<?php echo $u['tu_can_write'] ? 0 : 1; ?>"><?php echo $u['tu_can_write'] ? '권한 회수' : '권한 부여'; ?></button>
+                </form>
+            <?php } ?>
+            <a href="./timeline_user_update.php?tl_table=<?php echo h($tl_table); ?>&amp;action=remove&amp;ch_id=<?php echo $u['ch_id']; ?>&amp;token=<?php echo $token; ?>" onclick="return confirm('타임라인 프로필도 삭제됩니다. 사용자를 제거하시겠습니까?');" title="제거">✕</a>
         </span>
         <?php } ?>
     </div>

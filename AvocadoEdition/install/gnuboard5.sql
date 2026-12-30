@@ -1568,6 +1568,7 @@ CREATE TABLE IF NOT EXISTS `avo_timeline_user` (
   `tu_bio` text DEFAULT NULL COMMENT '바이오',
   `tu_profile` varchar(255) NOT NULL DEFAULT '' COMMENT '프로필 주소',
   `tl_render_mode` varchar(20) NOT NULL DEFAULT 'normal' COMMENT '렌더링 모드 (thread/normal)',
+  `tu_can_write` tinyint(1) NOT NULL DEFAULT 0 COMMENT '지정 캐릭터 쓰기 허용',
   `tl_user_datetime` datetime DEFAULT NULL COMMENT '등록일시',
   PRIMARY KEY (`tl_user_id`),
   UNIQUE KEY `uk_table_ch` (`tl_table`, `ch_id`),

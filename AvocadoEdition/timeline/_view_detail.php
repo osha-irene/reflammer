@@ -13,7 +13,7 @@ $profile_img = get_timeline_row_thumb($row);
 $content = render_timeline_content($row['wr_content'], $tl_table);
 $time_ago = get_time_ago($row['wr_datetime']);
 $datetime = date('Y-m-d H:i:s', strtotime($row['wr_datetime']));
-$is_comment_write = ($member['mb_level'] >= $timeline['tl_write_level']);
+$is_comment_write = !empty($GLOBALS['can_write']);
 
 // 스레드 뷰 관련 변수
 $is_thread_view = !empty($row['is_thread_view']);
@@ -43,7 +43,9 @@ $more_before_from = ses($row, 'more_before_from', 0, 'int');
                 <div class="tl-menu">
                     <button type="button" class="tl-menu-btn" onclick="toggleMenu(this)">⋮</button>
                     <div class="tl-dropdown">
+                        <?php if (!empty($GLOBALS['can_write'])) { ?>
                         <button type="button" onclick="openEditPost(<?php echo $row['wr_id']; ?>)">수정</button>
+                        <?php } ?>
                         <button type="button" onclick="deletePost(<?php echo $row['wr_id']; ?>)">삭제</button>
                     </div>
                 </div>
@@ -88,7 +90,7 @@ $more_before_from = ses($row, 'more_before_from', 0, 'int');
             
             <!-- 댓글 액션 버튼 (tl-comment-item과 동일) -->
             <div class="tl-comment-actions">
-                <button type="button" class="tl-action reply" onclick="showInlineReply(<?php echo $row['wr_id']; ?>, '원글', true)">
+                <button type="button" class="tl-action reply" <?php if (!$is_comment_write) echo 'disabled'; ?> onclick="showInlineReply(<?php echo $row['wr_id']; ?>, '원글', true)">
                     <i class="material-icons" aria-hidden="true">chat_bubble</i> <span>답글 <?php echo $row['wr_comment'] > 0 ? $row['wr_comment'] : ''; ?></span>
                 </button>
                 <button type="button" class="tl-action like<?php echo $row['my_like'] ? ' active' : ''; ?>" onclick="toggleLike(<?php echo $row['wr_id']; ?>, this)">
@@ -169,7 +171,9 @@ $more_before_from = ses($row, 'more_before_from', 0, 'int');
                     <?php echo function_exists('timeline_html_men_handle') ? timeline_html_men_handle($tl_table, (int)$reply['ch_id']) : ''; ?>
                     <span class="tl-reply-item-time"><?php echo $reply_time; ?><?php if ((int)ses($reply, 'wr_modified', 0, 'int')) { ?> <span class="tl-modified">(수정됨)</span><?php } ?></span>
                     <?php if ($reply_is_mine || $is_admin) { ?>
+                    <?php if (!empty($GLOBALS['can_write'])) { ?>
                     <button type="button" class="tl-reply-item-edit" onclick="openEditPost(<?php echo $reply['wr_id']; ?>)">수정</button>
+                    <?php } ?>
                     <button class="tl-reply-item-delete" onclick="deletePost(<?php echo $reply['wr_id']; ?>)">삭제</button>
                     <?php } ?>
                 </div>

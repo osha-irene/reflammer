@@ -151,7 +151,9 @@ if ($_tl_ti_use && function_exists('get_title_image')) {
     <div class="tl-menu">
         <button type="button" class="tl-menu-btn" onclick="<?php echo $sp; ?>toggleMenu(this)">⋮</button>
         <div class="tl-dropdown">
+            <?php if (!empty($GLOBALS['can_write'])) { ?>
             <button type="button" onclick="<?php echo $sp; ?>openEditPost(<?php echo $item_id; ?>)">수정</button>
+            <?php } ?>
             <?php if ($content_type == 'comment') { ?>
                 <?php if ($is_delete) { ?>
                 <button type="button" onclick="<?php echo $sp; ?>deleteComment(<?php echo $item_id; ?>, <?php echo $parent_id; ?>)">삭제</button>
@@ -169,7 +171,9 @@ if ($_tl_ti_use && function_exists('get_title_image')) {
         <div class="tl-menu">
             <button type="button" class="tl-menu-btn" onclick="<?php echo $sp; ?>toggleMenu(this)">⋮</button>
             <div class="tl-dropdown">
+                <?php if (!empty($GLOBALS['can_write'])) { ?>
                 <button type="button" onclick="<?php echo $sp; ?>openEditPost(<?php echo $item_id; ?>)">수정</button>
+                <?php } ?>
                 <?php if ($content_type == 'comment') { ?>
                     <?php if ($is_delete) { ?>
                     <button type="button" onclick="<?php echo $sp; ?>deleteComment(<?php echo $item_id; ?>, <?php echo $parent_id; ?>)">삭제</button>
@@ -281,7 +285,9 @@ unset($_tl_extra_row);
 <!-- 액션 버튼 (스크립트 글은 미표시) -->
 <?php if (empty($wr_script)) { ?>
 <div class="tl-actions">
-    <?php if ($content_type == 'comment'||$content_type == 'detail') { ?>
+    <?php if (empty($GLOBALS['can_write'])) { ?>
+        <button type="button" class="tl-action reply" onclick="<?php echo $sp; ?>openPost(<?php echo isset($open_post_id) ? $open_post_id : $item_id; ?>)">
+    <?php } elseif ($content_type == 'comment'||$content_type == 'detail') { ?>
         <button type="button" class="tl-action reply" onclick="showInlineReply(<?php echo $item_id; ?>, '<?php echo addslashes(h($ch_name)); ?>')">
     <?php } else { ?>
         <button type="button" class="tl-action reply" onclick="<?php echo $sp; ?>openPost(<?php echo isset($open_post_id) ? $open_post_id : $item_id; ?>, true)">
