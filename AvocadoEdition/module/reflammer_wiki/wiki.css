@@ -81,8 +81,8 @@
     align-self: stretch;
     gap: 3px;
     padding-inline-end: clamp(8px, 1.5vw, 16px);
+    font-size: 16px;
 }
-.rw-categories h2 { font-size: 19px; }
 .rw-categories :is(a, .rw-category-main) {
     padding: 7px 8px;
     color: var(--rw-ink);
@@ -113,10 +113,12 @@
 }
 .rw-category-children { display: flex; flex-direction: column; gap: 2px; padding-inline-start: 8px; }
 .rw-category-children[hidden] { display: none; }
-.rw-categories .rw-sub { padding-inline-start: 14px; font-size: 13px; }
+.rw-categories .rw-sub { padding-inline-start: 14px; }
 
+.rw-results { font-size: 15px; }
 .rw-search { display: flex; align-items: stretch; gap: 8px; margin-bottom: 16px; }
 .rw-search input { flex: 1; }
+.rw-search :is(input, select, button) { box-sizing: border-box; height: 60px; }
 .rw-shell :is(.rw-search, .rw-form, .rw-review) :is(input, select, textarea):not([type="hidden"], [type="checkbox"]) {
     min-width: 0;
     max-width: 100%;
