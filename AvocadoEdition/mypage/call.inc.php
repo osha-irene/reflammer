@@ -113,9 +113,9 @@ $_call_sound_on = function_exists('is_call_sound_enabled') ? is_call_sound_enabl
 <table class="theme-list">
     <colgroup>
         <col style="width:7%">
-        <col style="width:20%">
-        <col style="width:68%">
-        <col style="width:5%">
+        <col style="width:14%">
+        <col>
+        <col style="width:8%">
     </colgroup>
     <thead>
         <tr>
