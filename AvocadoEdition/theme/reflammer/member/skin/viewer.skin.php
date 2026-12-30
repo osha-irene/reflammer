@@ -122,7 +122,8 @@ $mv_has_profile = ($mv_voice !== '' || $mv_name !== '' || !empty($mv_meta_parts)
         <div class="visual-area">
             <?php if ($rf_body) { ?>
                 <div id="character_body">
-                    <img src="<?php echo htmlspecialchars($ch['ch_body'], ENT_QUOTES); ?>" alt="캐릭터 전신">
+                    <img class="rf-body-backdrop" src="<?php echo htmlspecialchars($ch['ch_body'], ENT_QUOTES); ?>" alt="" aria-hidden="true">
+                    <img class="rf-body-main" src="<?php echo htmlspecialchars($ch['ch_body'], ENT_QUOTES); ?>" alt="캐릭터 전신">
                 </div>
             <?php } elseif ($rf_head) { $rf_portrait(); } ?>
         </div>
