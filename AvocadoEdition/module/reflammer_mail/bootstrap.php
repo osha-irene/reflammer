@@ -46,7 +46,7 @@ mdl_add_action('inventory_send_after', function ($in_id, $from_ch_id, $to_ch_id)
 
 mdl_add_filter('mypage_submenu', function ($html, $ctx) use ($module_url) {
     if (!is_string($html)) $html = '';
-    return $html.'<li><a href="'.htmlspecialchars($module_url.'/index.php', ENT_QUOTES, 'UTF-8').'"><i class="fa fa-envelope-o" aria-hidden="true"></i> 편지함</a></li>';
+    return $html.'<li><a href="'.htmlspecialchars($module_url.'/index.php', ENT_QUOTES, 'UTF-8').'"><i class="fa fa-envelope-o" aria-hidden="true"></i> <span>편지함</span></a></li>';
 }, 10);
 
 $reflammer_mail_add_send_tool = function ($tools, $ctx) use ($module_url) {
