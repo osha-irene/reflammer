@@ -38,6 +38,7 @@ function sql_fetch_array($iter) {
     return $row;
 }
 function add_stylesheet($tag, $position) {
+    $GLOBALS['rf_styles'][] = $tag;
     preg_match('/href="([^"]+)"/', $tag, $match);
     check_rf(is_file(G5_PATH.substr($match[1], 1)), 'Missing stylesheet '.$tag);
 }
@@ -78,9 +79,26 @@ check_rf(str_contains(render_rf($d6,$rolls), 'original-6.png'), 'Default dice');
 check_rf(!str_contains(render_rf($duel,$combat),'rf-score'), 'Default duel');
 $base = ['config'=>[], 'logo_data'=>'R', 'board'=>['bo_type'=>'mmb','bo_skin'=>'mmb']];
 if (in_array('--timeline', $argv, true)) {
+    define('G5_TIMELINE_LIB', true);
     render_rf(G5_PATH.'/menu.php', $base + ['tl_table'=>'test']);
-    check_rf(!function_exists('reflammer_die_html'), 'Timeline renderer');
-    exit("Timeline fallback passed.\n");
+    $css = implode('', $GLOBALS['rf_styles']);
+    check_rf(str_contains($css, '/timeline.css') && str_contains($css, '/system-results.css') && !str_contains($css, '/mmb.css'), 'Timeline styles');
+    check_rf(!function_exists('reflammer_die_html'), 'Timeline menu must not preload the dice renderer');
+    function bbs_render_row_extra($row, $ctx) {
+        echo render_rf($GLOBALS['d6'], ['rolls'=>explode(',', $row['wr_dice']), 'module_url'=>'test']);
+    }
+    $skin = G5_PATH.'/skin/timeline/basic';
+    $data = ['timeline_skin_path'=>$skin, 'tl_table'=>'test', 'wr_id'=>1, 'profile_url'=>'#',
+        'ch_image'=>'avatar.svg', 'ch_name'=>'테스트', 'time_ago'=>'방금', 'content'=>'본문',
+        'is_mine'=>false, 'is_admin'=>false, 'wr_dice'=>'3,5'];
+    $feed = render_rf($skin.'/item.skin.php', $data);
+    $reply = render_rf($skin.'/item.content.skin.php', $data + ['content_type'=>'comment','item_id'=>2]);
+    foreach ([$feed, $reply] as $html) {
+        check_rf(substr_count($html, 'data-roll=') === 2 && str_contains($html, '합계 8'), 'Timeline dice');
+    }
+    if (in_array('--markup', $argv, true)) echo json_encode(compact('feed','reply'), JSON_THROW_ON_ERROR);
+    else echo "Timeline presentation checks passed.\n";
+    exit;
 }
 $menu = render_rf(G5_PATH.'/menu.php', $base);
 check_rf(substr_count($menu,'id="header"') === 1, 'Root menu rendered once');

@@ -18,7 +18,8 @@
         :is(html, .world-content, .world-menu, .rw-categories, .rw-list,
             #character_profile.rf-profile .tab-box-group, #mv_bag_area :is(.rm-pet-grid, .title-list),
             #log_list, #load_log_board, .ajax-list-box, #shop_page #item_info,
-            #inven_popup_viewer, #mv_relation_area .rm-modal-dialog) {
+            #inven_popup_viewer, #mv_relation_area .rm-modal-dialog,
+            :is(.timeline-container, #tl-modal, #tl-edit-modal) :is(.tl-modal-content, textarea, .tl-dropdown, .tl-mention-results)) {
             scrollbar-color: var(--rf-scroll-hover) var(--rf-scroll-track);
             scrollbar-width: thin;
         }
@@ -27,7 +28,8 @@
         :is(html, .world-content, .world-menu, .rw-categories, .rw-list,
             #character_profile.rf-profile .tab-box-group, #mv_bag_area :is(.rm-pet-grid, .title-list),
             #log_list, #load_log_board, .ajax-list-box, #shop_page #item_info,
-            #inven_popup_viewer, #mv_relation_area .rm-modal-dialog) {
+            #inven_popup_viewer, #mv_relation_area .rm-modal-dialog,
+            :is(.timeline-container, #tl-modal, #tl-edit-modal) :is(.tl-modal-content, textarea, .tl-dropdown, .tl-mention-results)) {
             /* Non-auto standard values override the pseudo-elements in Chromium. */
             scrollbar-color: auto;
             scrollbar-width: auto;

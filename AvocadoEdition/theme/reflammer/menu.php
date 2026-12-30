@@ -4,12 +4,17 @@ if (!defined('_GNUBOARD_')) exit; // 개별 페이지 접근 불가
 // 루트의 head/tail과 관리자가 등록한 메뉴를 유지한다.
 add_stylesheet(theme_asset_link_tag('css/reflammer.css', 'menu'), 90);
 add_stylesheet(theme_asset_link_tag('css/community.css', 'menu'), 91);
-if (empty($tl_table)) {
+if (empty($tl_table) || defined('G5_TIMELINE_LIB')) {
     add_stylesheet(theme_asset_link_tag('css/reading.css', 'menu'), 93);
 }
-// The timeline uses the same row hooks, but keeps its own output.
+// Timeline fragments also render without the menu (AJAX).
+if (!empty($tl_table) && defined('G5_TIMELINE_LIB')) {
+    add_stylesheet(theme_asset_link_tag('css/system-results.css', 'menu'), 92);
+    add_stylesheet(theme_asset_link_tag('css/timeline.css', 'menu'), 93);
+}
 if (($board['bo_type'] ?? $board['bo_skin'] ?? '') === 'mmb' && empty($tl_table)) {
-    add_stylesheet(theme_asset_link_tag('css/mmb.css', 'menu'), 91);
+    add_stylesheet(theme_asset_link_tag('css/mmb.css', 'menu'), 93);
+    add_stylesheet(theme_asset_link_tag('css/system-results.css', 'menu'), 92);
     require_once __DIR__.'/dice.php';
 }
 

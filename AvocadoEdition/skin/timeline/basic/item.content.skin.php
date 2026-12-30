@@ -235,6 +235,11 @@ if (function_exists('bbs_render_row_extra') && empty($wr_script)) {
     ) {
         $_tl_extra_scope = 'comment';
     }
+    // AJAX fragments skip the menu. Load the active slot's presentation helper once.
+    if (!function_exists('reflammer_die_html') && function_exists('theme_include')
+        && get_slot_theme('menu') === 'reflammer' && ($_tl_dice = theme_include('menu', 'dice.php'))) {
+        require_once $_tl_dice;
+    }
     bbs_render_row_extra($_tl_extra_row, array(
         'bo_table'        => !empty($bo_table) ? $bo_table : (isset($tl_table) ? $tl_table : ''),
         'board_skin_url'  => isset($timeline_skin_url) ? $timeline_skin_url : (isset($board_skin_url) ? $board_skin_url : ''),
