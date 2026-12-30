@@ -24,8 +24,15 @@ if (!$dice_css_emitted) {
 ?>
 <div class="log-action-box">
 <span class="dice">
+<?php
+$rf_sides = function_exists('reflammer_die_html') && function_exists('bbs_dice_sides') ? bbs_dice_sides() : 0;
+if ($rf_sides) { ?><span class="rf-roll-label">일반 주사위</span><?php } ?>
 <?php foreach ($rolls as $v) {
     $v = (int)$v;
+    if ($rf_sides === 6 && $render_mode === 'image' && ($die = reflammer_die_html($v, 6)) !== '') {
+        echo $die;
+        continue;
+    }
     $url = ($render_mode === 'image') ? bbs_dice_image_url_for($v, $base) : '';
     if ($url !== '') { ?>
     <img src="<?php echo $url; ?>" alt="<?php echo $v; ?>" />
@@ -33,5 +40,6 @@ if (!$dice_css_emitted) {
     <span class="dice-num"><?php echo $v; ?></span>
 <?php }
 } ?>
+<?php if ($rf_sides) { ?><strong class="rf-total">합계 <?php echo array_sum($rolls); ?></strong><?php } ?>
 </span>
 </div>

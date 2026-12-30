@@ -110,6 +110,12 @@ $combatants = array(
             $side_name = ($side_id > 0 && function_exists('get_side_name')) ? get_side_name($side_id) : '';
             if ($side_name === '-') $side_name = '';
             ?>
+            <?php if ($combatant_index === 1 && function_exists('reflammer_die_html')) { ?>
+                <div class="rf-score">
+                    <span aria-hidden="true"></span>
+                    <strong><?php echo $actor_score; ?> : <?php echo $target_score; ?></strong>
+                </div>
+            <?php } ?>
             <section class="bbs-duel-combatant">
                 <div class="bbs-duel-side" aria-label="소속">
                     <?php if ($side_icon !== '') { echo $side_icon; }
@@ -132,6 +138,10 @@ $combatants = array(
                     <?php } else { ?>
                         <span class="dice"><?php foreach ($combatant['rolls'] as $value) {
                             $value = (int)$value;
+                            if ($render_mode === 'image' && function_exists('reflammer_die_html') && ($die = reflammer_die_html($value, 2)) !== '') {
+                                echo $die;
+                                continue;
+                            }
                             $image = ($render_mode === 'image' && function_exists('bbs_dice_image_url_for')) ? bbs_dice_image_url_for($value, $dice_url) : '';
                             if ($image !== '') { ?><img src="<?php echo htmlspecialchars($image, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo $value; ?>"><?php }
                             else { ?><span class="dice-num"><?php echo $value; ?></span><?php }

@@ -1,0 +1,25 @@
+/* Shared only by selected Reflammer slots. The active site preset owns the colours. */
+body {
+    --rf-ink: var(--d-color_default, #493b2f);
+    --rf-paper: var(--d-box_style, #f7f0e0);
+    --rf-light: var(--d-input_bak, #faf4e7);
+    --rf-line: var(--d-box_style-2, #c9b795);
+    --rf-brass: var(--d-btn_etc-2, #b6a37d);
+    --rf-walnut: var(--d-header_background-1, #504238);
+    --rf-accent: var(--d-color_point, #65503d);
+    --rf-soft: var(--d-log_action_box-1, #efe4cf);
+    --rf-shadow: 0 4px 12px rgb(76 56 39 / 10%);
+    --rf-serif: "Noto Serif KR", "Batang", "AppleMyungjo", serif;
+    --rf-sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+:is(#main_notice_box, #main_login_box, .world-content h2, #content_body h2, #character_profile.rf-profile .tab-box > h3)::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex: none;
+    vertical-align: -.12em;
+    margin-inline-end: .5em;
+    background-color: var(--rf-brass);
+    mask: url(../assets/rosette.svg) center / contain no-repeat;
+}
