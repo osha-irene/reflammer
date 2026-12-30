@@ -6,6 +6,8 @@ $actor_name = isset($row['wr_duel_actor_name']) && $row['wr_duel_actor_name'] !=
     ? (string)$row['wr_duel_actor_name']
     : (isset($row['wr_name']) ? (string)$row['wr_name'] : '작성자');
 $stat_name = isset($row['wr_duel_stat_name']) ? (string)$row['wr_duel_stat_name'] : '';
+$stat_ids = array_filter(array_map('intval', explode(',', isset($row['wr_duel_stat_ids']) ? (string)$row['wr_duel_stat_ids'] : '')));
+$is_composite_stat = count($stat_ids) > 1 || (!$stat_ids && strpos($stat_name, ' + ') !== false);
 $actor_roll = function_exists('merlin_dice_parse') ? merlin_dice_parse(isset($row['wr_duel_actor_roll']) ? $row['wr_duel_actor_roll'] : '') : array();
 $target_roll = function_exists('merlin_dice_parse') ? merlin_dice_parse(isset($row['wr_duel_target_roll']) ? $row['wr_duel_target_roll'] : '') : array();
 $actor_score = isset($row['wr_duel_actor_score']) ? (int)$row['wr_duel_actor_score'] : 0;
@@ -128,7 +130,7 @@ $combatants = array(
                 <?php $is_actor = $combatant_index === 0; $hp_before = $is_actor ? $actor_hp_before : $target_hp_before; $hp_after = $is_actor ? $actor_hp_after : $target_hp_after; ?>
                 <strong class="bbs-duel-name"><?php echo htmlspecialchars($combatant['name'], ENT_QUOTES, 'UTF-8'); ?><?php if ($type === 'duel' && $hp_before > 0 && $hp_after === 0) { ?> (전투불능)<?php } ?></strong>
                 <?php if ($type === 'duel' && $hp_before > 0) { ?><small class="bbs-duel-hp">HP <?php echo $hp_before; ?> → <?php echo $hp_after; ?></small><?php } ?>
-                <div class="bbs-duel-roll">
+                <div class="bbs-duel-roll<?php echo $is_composite_stat ? ' is-composite' : ''; ?>">
                     <span><?php echo htmlspecialchars($stat_name, ENT_QUOTES, 'UTF-8'); ?> (<?php echo count($combatant['rolls']); ?>D2)</span>
                     <?php if ($is_actor && $actor_dice_modifier !== 0) { ?>
                         <small class="bbs-duel-trait-detail">주사위 수 <?php echo $actor_dice_base; ?> <?php echo $actor_dice_modifier > 0 ? '+' : '−'; ?> <?php echo abs($actor_dice_modifier); ?> → <?php echo count($combatant['rolls']); ?></small>

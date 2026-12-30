@@ -71,7 +71,7 @@ $combat = ['type'=>'duel','row'=>[
     'wr_duel_target_score'=>4, 'wr_duel_actor_roll'=>'1,2,2', 'wr_duel_target_roll'=>'2,2',
     'wr_duel_actor_score_modifier'=>2, 'wr_duel_actor_hp_before'=>8, 'wr_duel_actor_hp_after'=>8,
     'wr_duel_target_hp_before'=>4, 'wr_duel_target_hp_after'=>0, 'wr_duel_result'=>'actor_win',
-    'wr_duel_stat_name'=>'감각 + 통찰', 'wr_duel_trait_name'=>'test & test',
+    'wr_duel_stat_name'=>'감각 + 통찰', 'wr_duel_stat_ids'=>'1,2', 'wr_duel_trait_name'=>'test & test',
     'wr_duel_actor_roll_initial'=>'1,1,2', 'wr_duel_actor_reroll_index'=>2, 'wr_duel_actor_reroll_value'=>2,
 ]];
 check_rf(str_contains(render_rf($d6,$rolls), 'original-6.png'), 'Default dice');
@@ -98,6 +98,12 @@ $rolls['rolls'] = [1,2];
 $merlin = render_rf($d2,$rolls);
 check_rf(substr_count($merlin,'rf-d2') === 2, 'Both D2 faces');
 $fight = render_rf($duel,$combat);
+check_rf(substr_count($fight, 'class="bbs-duel-roll is-composite"') === 2, 'Composite stat dice render on a new line');
+$single_combat = $combat;
+$single_combat['row']['wr_duel_stat_name'] = '감각';
+$single_combat['row']['wr_duel_stat_ids'] = '1';
+$single_fight = render_rf($duel,$single_combat);
+check_rf(!str_contains($single_fight, 'class="bbs-duel-roll is-composite"'), 'Single stat dice stay inline');
 foreach (['7 : 4','HP 4 → 0','전투불능','A 승리','test &amp; test','재굴림','감각 + 통찰'] as $needle) {
     check_rf(str_contains($fight,$needle), 'Missing duel output '.$needle);
 }

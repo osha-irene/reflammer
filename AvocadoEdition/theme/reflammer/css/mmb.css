@@ -77,10 +77,12 @@
     gap: 0;
     font-size: 14px;
 }
+.log-action-box > .dice > .rf-roll-label { margin-inline-end: 4px; }
+.log-action-box > .dice > .merlin-dice-stat { margin-inline-start: 0; margin-inline-end: 4px; }
 .log-action-box > .dice > .rf-die b { width: 1ch; text-align: center; }
 .rf-roll-label, .rf-total, .bbs-duel-heading { font: 600 14px var(--rf-serif); }
 .rf-total { margin-inline-start: auto; }
-.log-action-box > .dice > .rf-total { margin-inline-start: 0; white-space: nowrap; }
+.log-action-box > .dice > .rf-total { margin-inline-start: 4px; white-space: nowrap; }
 .rf-die {
     color: var(--rf-ink);
     display: inline-flex;
@@ -170,6 +172,7 @@
 }
 .bbs-duel-log .bbs-duel-roll .dice { flex-wrap: wrap; max-width: 100%; }
 .bbs-duel-log .bbs-duel-roll > span { min-width: 0; max-width: 100%; }
+.bbs-duel-log .bbs-duel-roll.is-composite > span:first-child { flex-basis: 100%; }
 .bbs-duel-log .bbs-duel-result { border-top: 1px solid var(--rf-line); font-size: 14px; }
 .rf-score { align-self: start; margin-top: 2em; text-align: center; font: 600 clamp(14px,1.6vw,20px) var(--rf-serif); }
 .rf-score span { display: grid; place-items: center; height: 46px; margin-bottom: 6px; }
