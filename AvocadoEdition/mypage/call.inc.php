@@ -112,15 +112,15 @@ $_call_sound_on = function_exists('is_call_sound_enabled') ? is_call_sound_enabl
 <section>
 <table class="theme-list">
     <colgroup>
-        <col style="width:60px">
-        <col style="width:60px">
-        <col style="width:100%">
-        <col style="width:80px">
+        <col style="width:7%">
+        <col style="width:20%">
+        <col style="width:68%">
+        <col style="width:5%">
     </colgroup>
     <thead>
         <tr>
-            <th scope="col">종류</th>
-            <th scope="col">보낸이</th>
+            <th scope="col" class="txt-center">종류</th>
+            <th scope="col" class="txt-center">보낸이</th>
             <th scope="col">내용</th>
             <th scope="col">날짜</th>
         </tr>
@@ -171,8 +171,8 @@ while ($row = sql_fetch_array($call_result)):
     $link      = htmlspecialchars($row['bc_link']);
 ?>
         <tr class="<?php echo $row_class; ?>">
-            <td><?php echo htmlspecialchars($type_name); ?></td>
-            <td><?php echo $sender; ?></td>
+            <td class="txt-center"><?php echo htmlspecialchars($type_name); ?></td>
+            <td class="txt-center"><?php echo $sender; ?></td>
             <td>
 <?php if ($link): ?>
                 <p style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
