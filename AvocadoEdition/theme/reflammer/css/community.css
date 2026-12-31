@@ -44,6 +44,15 @@
 #shop_cate li .ui-btn { background: transparent; color: var(--rf-ink); border: 0; border-radius: 0; }
 #shop_cate li .ui-btn.point { border-bottom: 2px solid var(--rf-accent); font-weight: bold; }
 @media (max-width: 640px) {
+    /* The list's configured desktop row height can clip a mobile card. */
+    #shop_page #shop_item_list > ul > li {
+        height: auto;
+        overflow: visible;
+    }
+    #shop_page #shop_item_list > ul > li > a > span {
+        overflow: visible;
+        text-overflow: clip;
+    }
     #shop_page #item_info { max-height: 44dvh; overflow: auto; }
     #shop_page:has(#item_info .type-item) #item_list_box { margin-bottom: 44dvh; }
 }

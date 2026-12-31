@@ -53,8 +53,33 @@
     .rf-roster .rf-houses:not(.rf-single) .ui-thumb-grid { grid-template-columns: repeat(2, minmax(0, 164px)); }
 }
 @container roster (width < 540px) {
-    .rf-roster .memberWrap.rf-houses:not(.rf-single) { grid-template-columns: minmax(0,1fr); }
-    .rf-roster .rf-houses.rf-single .ui-thumb-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .rf-roster .memberWrap.rf-houses:not(.rf-single) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 8px;
+    }
+    .rf-roster .memberWrap :is(.member-box, .ml-npc-section) > .ui-thumb-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+    .rf-roster .member-box.ml-npc-section .ui-thumb-grid > li { width: 100%; }
+    .rf-roster .ml-npc-section { margin-block: 12px; }
+    .rf-roster :is(.title, .ml-npc-label) {
+        min-height: 0;
+        gap: 6px;
+        margin-bottom: 7px;
+        padding: 5px 3px;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+    .rf-roster .ui-side-icon { flex: none; width: 1.25em; height: 1.25em; }
+    .rf-roster .ui-thumb-grid .ui-thumb-item { padding: 3px; }
+    .rf-roster .ui-profile { padding: 4px 1px 1px; }
+    .rf-roster .send_memo { font-size: 12px; line-height: 1.35; }
+    .rf-roster .no-data { padding: 8px 4px; }
+}
+@container roster (width < 340px) {
+    .rf-roster .memberWrap.rf-houses:not(.rf-single) { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* The controller supplies the visible time's side ID, not its list position. */
