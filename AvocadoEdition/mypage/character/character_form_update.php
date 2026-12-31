@@ -217,8 +217,10 @@ if (!empty($ad['ad_use_thumb'])) {
 }
 
 // 흉상
+$update_head = !empty($ad['ad_use_head'])
+    && (isset($_POST['ch_head']) || !empty($_FILES['ch_head_file']['name']));
 $ch_head = $_POST['ch_head'] ?? '';
-if (!empty($ad['ad_use_head'])) {
+if ($update_head) {
     if (!empty($_FILES['ch_head_file']['name'])) {
         $ext = _char_ext($_FILES['ch_head_file']['name']);
         if ($ext) {
@@ -273,7 +275,7 @@ if ($time > 1) {
         'ctv_body'  => $ch_body,
         'ctv_side'  => $ch_side,
         'ctv_class' => $ch_class,
-    ));
+    ), !$update_head);
     // 시기별 기본의상 (ch_body 로 자동 UPSERT)
     if (function_exists('set_character_default_clothing')) {
         set_character_default_clothing($ch_id, $time, $ch_body);
@@ -320,7 +322,7 @@ if ($time > 1) {
             @unlink($prev);
         }
     }
-    if (!empty($ad['ad_use_head']) && empty($ad['ad_url_head']) && !empty($ch['ch_head']) && $ch['ch_head'] !== $ch_head) {
+    if ($update_head && empty($ad['ad_url_head']) && !empty($ch['ch_head']) && $ch['ch_head'] !== $ch_head) {
         if (strpos($ch['ch_head'], G5_URL) === 0) {
             $prev = str_replace(G5_URL, G5_PATH, $ch['ch_head']);
             @unlink($prev);

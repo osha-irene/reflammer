@@ -14,7 +14,9 @@ if (!isset($viewer_tools) || !is_array($viewer_tools)) {
     $viewer_tools = array();
 }
 $has_bag = !empty($article['ad_use_title']) || !empty($article['ad_use_inven']) || (trim($viewer_bag) !== '');
-$has_visual = (!empty($article['ad_use_body']) && !empty($ch['ch_body'])) || (!empty($article['ad_use_head']) && !empty($ch['ch_head']));
+$rf_body_url = !empty($article['ad_use_body']) ? trim((string)($ch['ch_body'] ?? '')) : '';
+$rf_thumb_url = !empty($article['ad_use_thumb']) ? trim((string)($ch['ch_thumb'] ?? '')) : '';
+$has_visual = $rf_body_url !== '';
 $mv_allowed = array('info', 'relation');
 if ($has_bag) {
     $mv_allowed[] = 'bag';
@@ -30,7 +32,7 @@ if (!in_array($mv_tab, $mv_allowed, true)) {
 }
 unset($_xtab, $mv_allowed);
 
-$mv_profile_codes = array('voice', 'murmur', 'age', 'height', 'gender', 'sex');
+$mv_profile_codes = array('voice', 'murmur', 'catchphrase', 'age', 'height', 'gender', 'sex');
 $mv_profile = array();
 $mv_articles = array();
 if (!empty($ch_ar) && is_array($ch_ar)) {
@@ -69,6 +71,13 @@ foreach (array('murmur', 'voice') as $_code) {
     if ($mv_voice === '') $mv_voice = $phrase;
     elseif ($phrase !== '') $mv_articles[] = $mv_profile[$_code];
 }
+$has_voice_quotes = preg_match('/^(?:" .* " | “ .* ” | \' .* \' | ‘ .* ’ | 「 .* 」 | 『 .* 』)$/usx', trim(strip_tags(html_entity_decode($mv_voice, ENT_QUOTES, 'UTF-8'))));
+$mv_catchphrase = isset($mv_profile['catchphrase'])
+    && !in_array($mv_profile['catchphrase']['ar_type'] ?? '', array('file', 'url'), true)
+    ? trim((string)($ch['catchphrase'] ?? '')) : '';
+$rf_hp = function_exists('bbs_duel_profile_hp') ? bbs_duel_profile_hp($viewer_ctx ?? array('ch' => $ch)) : array();
+$rf_hp_max = (int)($rf_hp['max'] ?? 0);
+$rf_hp_current = isset($rf_hp['current']) ? (int)$rf_hp['current'] : null;
 $rf_prefect = false;
 if (!empty($article['ad_use_title'])) {
     foreach ($title as $owned) {
@@ -78,11 +87,6 @@ if (!empty($article['ad_use_title'])) {
         }
     }
 }
-$rf_body = !empty($article['ad_use_body']) && !empty($ch['ch_body']);
-$rf_head = !empty($article['ad_use_head']) && !empty($ch['ch_head']);
-$rf_portrait = static function () use ($ch) {
-    echo '<div id="character_head"><img src="'.htmlspecialchars($ch['ch_head'], ENT_QUOTES).'" alt="캐릭터 흉상"></div>';
-};
 $mv_name = (!empty($article['ad_use_name'])) ? (string)($ch['ch_name'] ?? '') : '';
 $mv_meta_parts = array();
 $mv_meta_suffix = array('age' => '세', 'height' => 'cm');
@@ -114,18 +118,18 @@ if ($_class !== '' && $_class !== '-' && $_class !== $_side && !$rf_duplicate) {
 	$mv_group_parts[] = htmlspecialchars($_class, ENT_QUOTES);
 }
 unset($_code, $_txt, $_suf, $_side, $_class);
-$mv_has_profile = ($mv_voice !== '' || $mv_name !== '' || !empty($mv_meta_parts) || !empty($mv_group_parts));
+$mv_has_profile = ($mv_voice !== '' || $mv_catchphrase !== '' || $mv_name !== '' || !empty($mv_meta_parts) || !empty($mv_group_parts));
 ?>
 <div id="character_profile" data-side="<?php echo (int)($ch['ch_side'] ?? 0); ?>" class="rf-profile <?php echo $has_visual ? 'mv-has-visual' : 'mv-no-visual'; ?>">
     <?php if ($has_visual) { ?>
-    <div class="mv-visual">
-        <div class="visual-area">
-            <?php if ($rf_body) { ?>
+    <div class="rf-visual-stage">
+        <div class="rf-body-watermark" aria-hidden="true" hidden><img alt=""></div>
+        <div class="mv-visual" role="region" aria-label="캐릭터 전신" tabindex="0">
+            <div class="visual-area">
                 <div id="character_body">
-                    <img class="rf-body-backdrop" src="<?php echo htmlspecialchars($ch['ch_body'], ENT_QUOTES); ?>" alt="" aria-hidden="true">
-                    <img class="rf-body-main" src="<?php echo htmlspecialchars($ch['ch_body'], ENT_QUOTES); ?>" alt="캐릭터 전신">
+                    <img class="rf-body-main" src="<?php echo htmlspecialchars($rf_body_url, ENT_QUOTES, 'UTF-8'); ?>" alt="캐릭터 전신">
                 </div>
-            <?php } elseif ($rf_head) { $rf_portrait(); } ?>
+            </div>
         </div>
     </div>
     <?php } ?>
@@ -159,11 +163,16 @@ $mv_has_profile = ($mv_voice !== '' || $mv_name !== '' || !empty($mv_meta_parts)
 	<div class="tab-box-group">
 	<div class="tab-box" id="mv_info_area"<?php echo $mv_tab === 'info' ? '' : ' style="display:none;"'; ?>>
 
-	<?php if ($mv_has_profile || ($rf_body && $rf_head)) { ?>
+	<?php if ($mv_has_profile || $rf_thumb_url !== '') { ?>
 	<div class="mv-profile-head">
-        <?php if ($rf_body && $rf_head) $rf_portrait(); ?>
+        <?php if ($rf_thumb_url !== '') { ?>
+        <div id="character_head"><img src="<?php echo htmlspecialchars($rf_thumb_url, ENT_QUOTES, 'UTF-8'); ?>" alt="캐릭터 두상"></div>
+        <?php } ?>
 		<?php if ($mv_voice !== '') { ?>
-		<p class="mv-profile-voice">"<?php echo $mv_voice; ?>"</p>
+		<p class="mv-profile-voice"><?php echo $has_voice_quotes ? $mv_voice : '"'.$mv_voice.'"'; ?></p>
+		<?php } ?>
+		<?php if ($mv_catchphrase !== '') { ?>
+		<p class="mv-profile-catchphrase"><?php echo nl2br(htmlspecialchars($mv_catchphrase, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false)); ?></p>
 		<?php } ?>
 		<?php if ($mv_name !== '') { ?>
 		<p class="mv-profile-name"><?php echo htmlspecialchars($mv_name, ENT_QUOTES); ?><?php if ($rf_prefect) { ?> <span class="rf-prefect">반장</span><?php } ?></p>
@@ -209,6 +218,16 @@ $mv_has_profile = ($mv_voice !== '' || $mv_name !== '' || !empty($mv_meta_parts)
                 <?php } ?>
             </div>
             <?php } ?>
+        </div>
+    <?php } ?>
+
+    <?php if ($rf_hp_max > 0 && $rf_hp_current !== null) { ?>
+        <?php $rf_hp_fill = max(0, min($rf_hp_current, $rf_hp_max)); ?>
+        <div class="rf-profile-hp<?php echo $rf_hp_fill <= $rf_hp_max * .2 ? ' is-low' : ''; ?>">
+            <span>HP</span>
+            <meter aria-label="HP" min="0" max="<?php echo $rf_hp_max; ?>" value="<?php echo $rf_hp_fill; ?>"></meter>
+            <span class="rf-hp-value"><?php echo $rf_hp_current.' / '.$rf_hp_max; ?></span>
+            <?php if (!empty($rf_hp['incapacitated'])) { ?><small>전투불능</small><?php } ?>
         </div>
     <?php } ?>
 
@@ -303,6 +322,40 @@ $mv_has_profile = ($mv_voice !== '' || $mv_name !== '' || !empty($mv_meta_parts)
 </div>
 
 <script>
+(function () {
+    const profile = document.getElementById('character_profile');
+    const portrait = profile.querySelector('#character_head img');
+    if (portrait) {
+        const hidePortrait = () => { portrait.parentElement.hidden = true; };
+        portrait.addEventListener('error', hidePortrait);
+        if (portrait.complete && !portrait.naturalWidth) hidePortrait();
+    }
+
+    const bodyImage = profile.querySelector('.rf-body-main');
+    if (!bodyImage) return;
+
+    const stage = bodyImage.closest('.rf-visual-stage');
+    const watermark = stage.querySelector('.rf-body-watermark');
+    const watermarkImage = watermark.querySelector('img');
+    watermarkImage.addEventListener('error', () => { watermark.hidden = true; });
+    function syncVisual() {
+        const loaded = bodyImage.complete && bodyImage.naturalWidth > 0;
+        const failed = bodyImage.complete && !loaded;
+        stage.hidden = failed;
+        profile.classList.toggle('mv-has-visual', !failed);
+        profile.classList.toggle('mv-no-visual', failed);
+        watermark.hidden = !loaded;
+        if (loaded) {
+            watermarkImage.src = bodyImage.currentSrc || bodyImage.src;
+        } else {
+            watermarkImage.removeAttribute('src');
+        }
+    }
+    bodyImage.addEventListener('load', syncVisual);
+    bodyImage.addEventListener('error', syncVisual);
+    syncVisual();
+})();
+
 (function($){
 	$('#character_profile .tab-nav [data-mv-tab]').on('click', function(){
 		var id = $(this).data('mv-tab');

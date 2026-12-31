@@ -157,12 +157,14 @@ if (!empty($article['ad_use_closet']) && !empty($article['ad_use_body']) && !emp
 }
 
 // ---------------- 모듈 훅 (섹션 HTML + 추가 탭) ----------------
+$viewer_skin = function_exists('theme_dir_file') ? theme_dir_file('member/skin/viewer.skin.php') : G5_PATH.'/member/skin/viewer.skin.php';
 $viewer_ctx = array(
     'ch'      => $ch,
     'ch_id'   => (int)($ch['ch_id'] ?? 0),
     'mb'      => isset($mb) && is_array($mb) ? $mb : array(),
     'article' => isset($article) && is_array($article) ? $article : array(),
     'tabs'    => isset($_GET['tabs']) ? (string)$_GET['tabs'] : '',
+    'inline_duel_hp' => $viewer_skin === G5_PATH.'/theme/reflammer/member/skin/viewer.skin.php',
 );
 $viewer_info = '';
 $viewer_bag = '';
@@ -234,6 +236,6 @@ $g5['title'] = ($ch['ch_name'] ?? '').' 프로필';
 
 include_once(G5_PATH.'/head.php');
 
-include function_exists('theme_dir_file') ? theme_dir_file('member/skin/viewer.skin.php') : (G5_PATH.'/member/skin/viewer.skin.php');
+include $viewer_skin;
 
 include_once(G5_PATH.'/tail.php');

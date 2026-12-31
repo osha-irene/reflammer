@@ -355,7 +355,10 @@ $hide_member_state = !$is_admin_for_form && ($ch_member_auto_approve || (($ch['c
         </tbody>
     </table>
     <hr class="padding">
-<?php if (!empty($ad['ad_use_thumb'])||!empty($ad['ad_use_head'])||!empty($ad['ad_use_body'])) { ?>
+<?php
+$show_head_field = !empty($ad['ad_use_head'])
+    && (!function_exists('get_slot_theme') || get_slot_theme('member') !== 'reflammer');
+if (!empty($ad['ad_use_thumb']) || $show_head_field || !empty($ad['ad_use_body'])) { ?>
         <h3 class="sub-title">캐릭터 이미지 정보</h3>
         <table class="theme-form">
             <colgroup>
@@ -383,7 +386,7 @@ $hide_member_state = !$is_admin_for_form && ($ch_member_auto_approve || (($ch['c
             </tr>
     <?php } ?>
 
-    <?php if (!empty($ad['ad_use_head'])) { ?>
+    <?php if ($show_head_field) { ?>
             <tr>
                 <th><?php echo htmlspecialchars($ad['ad_text_head'], ENT_QUOTES); ?><?php echo !empty($ad['ad_required_head']) ? ' <span style="color:#e74c3c;">*</span>' : ''; ?></th>
                 <td>

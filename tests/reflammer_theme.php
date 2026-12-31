@@ -132,7 +132,8 @@ $spar = render_rf($duel,$combat);
 check_rf(!str_contains($spar,'bbs-duel-hp') && str_contains($spar,'무승부') && substr_count($spar,'data-roll=') === 102, 'Spar');
 $ch = ['ch_id'=>8,'ch_side'=>2,'ch_name'=>'가나다 라마바 사아자','ch_point'=>9,'mb_id'=>'owner',
        'murmur'=>'한마디','sex'=>'남성','height'=>'171','age'=>'17','ch_thumb'=>'','secret'=>'비공개'];
-$profile = ['article'=>['ad_use_title'=>1,'ad_use_inven'=>0,'ad_use_name'=>1,'ad_use_status'=>1,'ad_use_body'=>1,'ad_use_head'=>1],
+function bbs_duel_profile_hp($ctx) { return $GLOBALS['fixture_profile_hp'] ?? []; }
+$profile = ['article'=>['ad_use_title'=>1,'ad_use_inven'=>0,'ad_use_name'=>1,'ad_use_status'=>1,'ad_use_body'=>1,'ad_use_thumb'=>1,'ad_use_head'=>1],
     'ch'=>$ch, 'title'=>[['ti_title'=>'반장','ti_id'=>12]], 'is_admin'=>false,'time'=>1,
     'ch_ar'=>array_map(fn($key)=>['ar_code'=>$key], ['murmur','age','height','sex']),
     'status'=>[['name'=>'감각','min'=>2,'has'=>0,'max'=>5],['name'=>'통찰','has'=>5,'max'=>5],['name'=>'담력','max'=>5]],
@@ -141,14 +142,40 @@ $profile = ['article'=>['ad_use_title'=>1,'ad_use_inven'=>0,'ad_use_name'=>1,'ad
 $viewer = RF_THEME.'/member/skin/viewer.skin.php';
 foreach ([[0,0],[0,1],[1,0],[1,1]] as [$body,$head]) {
     $profile['ch']['ch_body'] = $body ? 'body.svg' : '';
-    $profile['ch']['ch_head'] = $head ? 'head.svg' : '';
+    $profile['ch']['ch_head'] = 'legacy-bust.svg';
+    $profile['ch']['ch_thumb'] = $head ? 'head.svg' : '';
     $detail = render_rf($viewer,$profile);
     check_rf(substr_count($detail,'id="character_body"') === $body && substr_count($detail,'id="character_head"') === $head, 'Portrait combination');
+    check_rf(!str_contains($detail,'legacy-bust.svg'), 'Portrait uses the registered thumbnail only');
     foreach (['rf-prefect','0 / 5','5 / 5','— / 5','한마디','17세','171cm','남성','data-side="2"','extra-hook','info-hook','bag-hook','relation-hook'] as $needle) {
         check_rf(str_contains($detail,$needle), 'Missing detail '.$needle);
     }
     check_rf(!str_contains($detail,'비공개') && !str_contains($detail,'남학생 기숙사'), 'Filtered fields');
 }
+$profile['ch']['catchphrase'] = '숨은 <단서> & 열쇠';
+$profile['ch']['murmur'] = '“한마디”';
+$detail = render_rf($viewer, $profile);
+check_rf(!str_contains($detail, '숨은'), 'Catchphrase is absent without visible metadata');
+$profile['ch_ar'][] = ['ar_code'=>'catchphrase','ar_name'=>'캐치프레이즈','ar_type'=>'text'];
+$detail = render_rf($viewer, $profile);
+check_rf(strpos($detail,'mv-profile-voice') < strpos($detail,'mv-profile-catchphrase')
+    && strpos($detail,'mv-profile-catchphrase') < strpos($detail,'mv-profile-name'), 'Profile heading order');
+check_rf(substr_count($detail,'숨은 &lt;단서&gt; &amp; 열쇠') === 1
+    && !str_contains($detail,'캐치프레이즈') && str_contains($detail,'>“한마디”</p>'), 'Catchphrase and quote rendering');
+foreach ([[5,5],[3,5],[1,5],[0,5],[2,9],[0,0]] as [$current,$max]) {
+    $fixture_profile_hp = ['current'=>$current, 'max'=>$max, 'incapacitated'=>$current === 0];
+    $detail = render_rf($viewer, $profile);
+    if ($max > 0) {
+        check_rf(str_contains($detail,'max="'.$max.'" value="'.$current.'"')
+            && str_contains($detail,'rf-hp-value">'.$current.' / '.$max), 'HP meter and value');
+        check_rf(strpos($detail,'class="rf-stats"') < strpos($detail,'class="rf-profile-hp')
+            && strpos($detail,'class="rf-profile-hp') < strpos($detail,'info-hook'), 'HP under stats');
+        check_rf(str_contains($detail,'rf-profile-hp is-low') === ($current <= $max * .2), 'HP threshold');
+    } else {
+        check_rf(!str_contains($detail,'class="rf-profile-hp'), 'HP with invalid maximum omitted');
+    }
+}
+unset($fixture_profile_hp);
 $profile['ch']['ch_state'] = '승인';
 $profile['ch_id'] = $ch['ch_id'];
 $profile['g5'] = ['relation_table'=>'fixture_relations'];

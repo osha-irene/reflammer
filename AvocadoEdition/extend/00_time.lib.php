@@ -299,8 +299,9 @@ function get_character_time_article($ch_id, $ar_code, $time)
  * @param int   $ch_id
  * @param int   $time
  * @param array $data ('ctv_name','ctv_thumb','ctv_head','ctv_body')
+ * @param bool  $preserve_head Keep the stored portrait when the form omits it.
  */
-function set_character_time_value($ch_id, $time, $data)
+function set_character_time_value($ch_id, $time, $data, $preserve_head = false)
 {
     global $g5;
     $ch_id = (int)$ch_id;
@@ -313,7 +314,7 @@ function set_character_time_value($ch_id, $time, $data)
 
     // CDN: 저장 시 토큰화 (모듈 비활성이어도 안전)
     $thumb_raw = (string)ses($data, 'ctv_thumb', '');
-    $head_raw  = (string)ses($data, 'ctv_head', '');
+    $head_raw  = $preserve_head ? '' : (string)ses($data, 'ctv_head', '');
     $body_raw  = (string)ses($data, 'ctv_body', '');
     if (function_exists('cdn_tokenize_url'))     $thumb_raw = cdn_tokenize_url($thumb_raw);
     if (function_exists('cdn_tokenize_content')) {
@@ -334,9 +335,11 @@ function set_character_time_value($ch_id, $time, $data)
     ", false);
 
     if (!empty($exists['ctv_id'])) {
+        // A form that omits the legacy portrait must leave its stored value intact.
+        $head_update = $preserve_head ? '' : ", ctv_head='{$head}'";
         sql_query("
             UPDATE `{$g5['time_value_table']}`
-            SET ctv_name='{$name}', ctv_thumb='{$thumb}', ctv_head='{$head}', ctv_body='{$body}',
+            SET ctv_name='{$name}', ctv_thumb='{$thumb}'{$head_update}, ctv_body='{$body}',
                 ctv_side='{$side}', ctv_class='{$class}'
             WHERE ctv_id='{$exists['ctv_id']}'
         ", false);

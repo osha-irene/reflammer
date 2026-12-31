@@ -371,11 +371,16 @@ mdl_add_action('character_create_after', function ($ch_id, $ctx = array()) {
 mdl_add_action('character_delete_after', function ($ch_id, $ctx = array()) {
     bbs_duel_hp_delete('character', (int)$ch_id);
 }, 10);
-mdl_add_filter('member_viewer_info', function ($html, $ctx) {
+function bbs_duel_profile_hp($ctx) {
     $character = isset($ctx['ch']) && is_array($ctx['ch']) ? $ctx['ch'] : array();
     $ch_id = isset($character['ch_id']) ? (int)$character['ch_id'] : (isset($ctx['ch_id']) ? (int)$ctx['ch_id'] : 0);
-    if ($ch_id < 1 || (isset($character['ch_state']) && $character['ch_state'] !== '승인') || (isset($character['ch_type']) && !in_array($character['ch_type'], array('main', 'sub'), true))) return $html;
-    $hp = bbs_duel_hp_ensure_character($ch_id);
+    if ($ch_id < 1 || (isset($character['ch_state']) && $character['ch_state'] !== '승인') || (isset($character['ch_type']) && !in_array($character['ch_type'], array('main', 'sub'), true))) return array();
+    return bbs_duel_hp_ensure_character($ch_id);
+}
+
+mdl_add_filter('member_viewer_info', function ($html, $ctx) {
+    if (!empty($ctx['inline_duel_hp'])) return $html;
+    $hp = bbs_duel_profile_hp($ctx);
     if (!$hp) return $html;
     return $html.'<p class="bbs-duel-profile-hp">HP '.(int)$hp['current'].' / '.(int)$hp['max'].(!empty($hp['incapacitated']) ? ' · 전투불능' : '').'</p>';
 }, 10);
