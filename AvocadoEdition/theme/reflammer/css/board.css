@@ -16,11 +16,13 @@
     height: auto;
     padding-block: .65em;
     border-block-end: 1px solid var(--rf-line);
+    font-size: 15px;
 }
 .rf-basic-list #bo_list .board-list thead th {
     background: var(--d-list_header, var(--rf-walnut));
     color: var(--d-list_header-1, var(--rf-on-primary));
     font-family: var(--rf-serif);
+    font-size: 15px;
     text-align: center;
 }
 .rf-basic-list #bo_list .board-list tbody td { background: var(--rf-paper); color: var(--rf-ink); }
@@ -52,7 +54,7 @@
 .rf-basic-list #bo_list .rf-board-new {
     margin-inline-start: .3em;
     color: var(--rf-accent);
-    font: 700 12px/1.3 var(--rf-sans);
+    font: 700 13px/1.3 var(--rf-sans);
 }
 .rf-basic-list #bo_sch :is(select, input[type="text"]) {
     background: var(--rf-light);

@@ -3,7 +3,7 @@ if (!defined('_GNUBOARD_')) exit;
 ?>
 <dialog class="rm-mail-dialog" aria-label="편지 열람">
     <div class="rm-dialog-frame">
-        <button type="button" class="ui-btn ico default rm-dialog-x" data-mail-close aria-label="편지 닫기" autofocus>×</button>
+        <button type="button" class="rm-dialog-x" data-mail-close aria-label="편지 닫기" autofocus>×</button>
         <div class="rm-dialog-content" data-mail-content aria-live="polite"></div>
         <footer class="rm-dialog-footer">
             <a class="ui-btn" data-mail-fallback hidden>기존 상세 페이지 열기</a>

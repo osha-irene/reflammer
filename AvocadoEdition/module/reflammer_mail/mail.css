@@ -104,7 +104,7 @@
     display: grid;
     grid-template-columns: var(--mail-thumb-size) minmax(0, 1fr) auto;
     align-items: center;
-    gap: 10px;
+    gap: 10px 15px;
     padding-block: clamp(15px, 3vw, 22px);
     color: var(--mail-ink);
 }
@@ -184,6 +184,7 @@ html.rm-mail-modal-open { overflow: hidden; scrollbar-gutter: stable; }
 .rm-dialog-content .rm-detail { display: flex; flex-direction: column; min-height: 0; margin: 0; padding: 0; border: 0; }
 .rm-dialog-content .rm-detail-head { flex: 0 0 auto; padding-inline-end: 36px; }
 .rm-dialog-content .rm-detail-body { min-height: 4rem; overflow: auto; }
+.rm-dialog-content .rm-detail-body > .rm-pending { margin-block-start: 8px; }
 .rm-dialog-content .rm-view-actions { margin-block-end: 6px; }
 .rm-shell .rm-mail-dialog .rm-view-actions > a { display: none; }
 .rm-dialog-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--mail-rule); margin-top: 10px; padding-top: 10px; }
@@ -191,11 +192,19 @@ html.rm-mail-modal-open { overflow: hidden; scrollbar-gutter: stable; }
 .rm-shell .rm-dialog-x {
     position: absolute;
     inset: 8px 8px auto auto;
-    text-align: center;
-    text-indent: 0;
-    font: 20px/1 var(--mail-sans);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mail-ink);
+    font: 24px/1 var(--mail-sans);
+    cursor: pointer;
     z-index: 1;
 }
+.rm-shell .rm-dialog-x:hover { color: var(--mail-accent); }
 .rm-dialog-content, .rm-dialog-content .rm-detail-body {
     scrollbar-color: var(--rf-scroll-thumb, var(--mail-accent)) var(--rf-scroll-track, var(--mail-soft));
     scrollbar-width: thin;
