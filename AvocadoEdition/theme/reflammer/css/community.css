@@ -11,7 +11,7 @@
 #shop_page #shop_item_list li { width: 100%; max-width: 110px; margin: 0; }
 #shop_page #shop_item_list a { color: var(--rf-ink); }
 #shop_page #shop_item_list li span { white-space: normal; overflow-wrap: anywhere; margin-top: 6px; line-height: 1.45; }
-#body .inventory-list .item-box, #shop_page #shop_item_list li a > img, #item_simple_viewer .item-thumb {
+#body .inventory-list .item-box, #shop_page #shop_item_list li a > img, #item_simple_viewer .item-thumb, .rm-shell .rf-inset-slot {
     box-sizing: border-box;
     border: 1px solid color-mix(in srgb, var(--rf-brass) 85%, var(--rf-ink));
     background: linear-gradient(145deg, var(--d-inventory_item_box-1, var(--rf-soft)), var(--rf-paper));

@@ -181,7 +181,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include_once('../../mypage/_head.php');
+$mail_fragment = reflammer_mail_is_detail_fragment($action === 'view');
+if (!$mail_fragment) {
+    include_once('../../mypage/_head.php');
 ?>
 <main class="my-inner rm-shell">
  <header class="rm-header">
@@ -195,6 +197,7 @@ include_once('../../mypage/_head.php');
   <div class="rm-point"><?php echo cf_money_format((int)(isset($member['mb_point']) ? $member['mb_point'] : 0)); ?></div>
  </header>
  <?php if ($error !== '') echo '<p class="rm-error">'.reflammer_mail_e($error).'</p>'; ?>
+ <?php } ?>
 
  <?php if ($action === 'write'): ?>
  <?php
@@ -344,7 +347,7 @@ include_once('../../mypage/_head.php');
    <tbody>
    <?php $n = 0; while ($rs && $row = sql_fetch_array($rs)) { $n++; ?>
     <tr>
-     <td><a href="<?php echo reflammer_mail_e($base.'?action=view&id='.$row['ml_id']); ?>"><?php echo reflammer_mail_e($row['ml_subject']); ?></a><?php if ($row['ml_anonymous']) echo ' <span class="ui-btn small">익명발송</span>'; ?><?php if ($row['ml_random']) echo ' <span class="ui-btn small">무작위발송</span>'; ?></td>
+     <td><a data-mail-open href="<?php echo reflammer_mail_e($base.'?action=view&id='.$row['ml_id']); ?>"><?php echo reflammer_mail_e($row['ml_subject']); ?></a><?php if ($row['ml_anonymous'] || $row['ml_random']) { ?><small class="rm-row-label"><?php echo $row['ml_anonymous'] && $row['ml_random'] ? '익명발송 · 무작위발송' : ($row['ml_anonymous'] ? '익명발송' : '무작위발송'); ?></small><?php } ?></td>
      <td>To. <?php echo reflammer_mail_recipient_label($row, true); ?></td>
      <td>
       <?php if ($row['ml_status'] === 'in_transit') { ?>
@@ -352,7 +355,7 @@ include_once('../../mypage/_head.php');
       <?php } elseif ($row['ml_read_datetime']) { ?>
        도착함 · 읽음
       <?php } else { ?>
-       도착함 · <span class="ui-btn small point">읽지 않음</span>
+       도착함 · <strong class="rm-state">읽지 않음</strong>
       <?php } ?>
      </td>
     </tr>
@@ -376,21 +379,29 @@ include_once('../../mypage/_head.php');
    }
  ?>
  <?php if (!$letter): ?>
-  <p class="rm-empty">편지를 찾을 수 없습니다.</p>
+  <section class="rm-card rm-detail" data-mail-detail><p class="rm-empty">편지를 찾을 수 없습니다.</p></section>
  <?php else: ?>
- <section class="rm-card">
+ <section class="rm-card rm-detail" data-mail-detail<?php if ($is_recipient && $letter['ml_status'] === 'delivered' && !empty($letter['ml_read_datetime'])) echo ' data-mail-read'; ?>>
+  <?php
+    $letter_companion_image = !empty($letter['ml_pet_image']) ? $letter['ml_pet_image'] : $letter['ml_owl_image'];
+    $letter_companion_name = !empty($letter['ml_pet_name']) ? $letter['ml_pet_name'] : $letter['mo_name'];
+  ?>
+  <header class="rm-detail-head">
+   <?php if ($letter_companion_image !== ''): ?>
+    <div class="rm-letter-companion"><img class="rf-inset-slot" src="<?php echo reflammer_mail_e($letter_companion_image); ?>" alt="" width="50" height="50"><span><?php echo reflammer_mail_e($letter_companion_name); ?></span></div>
+   <?php endif; ?>
   <h2><?php echo reflammer_mail_e($letter['ml_subject']); ?></h2>
   <p class="rm-meta">
    From. <?php echo reflammer_mail_sender_label($letter, $is_recipient && !$is_sender && !empty($letter['ml_anonymous'])); ?>
    &nbsp;·&nbsp; To. <?php echo reflammer_mail_recipient_label($letter, $is_sender && !$is_recipient); ?>
-   <?php if ($is_sender && $letter['ml_anonymous']) echo ' <span class="ui-btn small">내가 익명으로 보냄</span>'; ?>
-   <?php if ($is_sender && $letter['ml_random']) echo ' <span class="ui-btn small">무작위로 보냄</span>'; ?>
+   <?php if ($is_sender && $letter['ml_anonymous']) echo ' <span class="rm-state">내가 익명으로 보냄</span>'; ?>
+   <?php if ($is_sender && $letter['ml_random']) echo ' <span class="rm-state">무작위로 보냄</span>'; ?>
   </p>
+  </header>
+  <div class="rm-detail-body">
   <?php if ($is_recipient && !$is_sender && $letter['ml_status'] === 'in_transit'): ?>
-   <?php $letter_companion_image = !empty($letter['ml_pet_image']) ? $letter['ml_pet_image'] : $letter['ml_owl_image']; $letter_companion_name = !empty($letter['ml_pet_name']) ? $letter['ml_pet_name'] : $letter['mo_name']; if ($letter_companion_image !== '') { ?><div class="rm-letter-companion"><img src="<?php echo reflammer_mail_e($letter_companion_image); ?>" alt="<?php echo reflammer_mail_e($letter_companion_name); ?>" width="50" height="50"><span><?php echo reflammer_mail_e($letter_companion_name); ?></span></div><?php } ?>
    <p class="rm-pending"><i class="fa fa-clock-o" aria-hidden="true"></i> 전달자가 아직 이동 중입니다. 도착 예정: <?php echo reflammer_mail_e(reflammer_mail_remaining_text($letter['ml_due_datetime'])); ?></p>
   <?php else: ?>
-   <?php $letter_companion_image = !empty($letter['ml_pet_image']) ? $letter['ml_pet_image'] : $letter['ml_owl_image']; $letter_companion_name = !empty($letter['ml_pet_name']) ? $letter['ml_pet_name'] : $letter['mo_name']; if ($letter_companion_image !== '') { ?><div class="rm-letter-companion"><img src="<?php echo reflammer_mail_e($letter_companion_image); ?>" alt="<?php echo reflammer_mail_e($letter_companion_name); ?>" width="50" height="50"><span><?php echo reflammer_mail_e($letter_companion_name); ?></span></div><?php } ?>
    <div class="rm-content"><?php echo nl2br(reflammer_mail_e($letter['ml_content'])); ?></div>
    <?php if (!empty($letter['ml_pet_name'])) { ?><p>(<?php echo reflammer_mail_e($letter['ml_pet_name']); ?>으로 추정되는 녀석이 편지를 가져다주었다.)</p><?php } ?>
    <?php
@@ -409,9 +420,10 @@ include_once('../../mypage/_head.php');
     </div>
    <?php endif; ?>
   <?php endif; ?>
+  </div>
   <div class="rm-view-actions">
   <a class="ui-btn" href="<?php echo reflammer_mail_e($base.($is_sender ? '?action=sent' : '')); ?>">목록</a>
-   <form method="post" onsubmit="return confirm('이 편지를 내 편지함에서 삭제할까요?');">
+   <form method="post" action="<?php echo reflammer_mail_e($base.'?action=view&id='.$id); ?>" onsubmit="return confirm('이 편지를 내 편지함에서 삭제할까요?');">
     <input type="hidden" name="token" value="<?php echo get_token(); ?>">
     <input type="hidden" name="op" value="delete">
     <input type="hidden" name="ml_id" value="<?php echo (int)$letter['ml_id']; ?>">
@@ -431,7 +443,7 @@ include_once('../../mypage/_head.php');
    <tbody>
    <?php $n = 0; while ($rs && $row = sql_fetch_array($rs)) { $n++; ?>
     <tr>
-     <td><a href="<?php echo reflammer_mail_e($base.'?action=view&id='.$row['ml_id']); ?>"><?php echo $row['ml_status'] === 'in_transit' ? '아직 우편이 도착하지 않았습니다.' : reflammer_mail_e($row['ml_subject']); ?></a></td>
+     <td><a data-mail-open href="<?php echo reflammer_mail_e($base.'?action=view&id='.$row['ml_id']); ?>"><?php echo $row['ml_status'] === 'in_transit' ? '아직 우편이 도착하지 않았습니다.' : reflammer_mail_e($row['ml_subject']); ?></a></td>
      <td>From. <?php echo reflammer_mail_sender_label($row, !empty($row['ml_anonymous'])); ?></td>
      <td>
       <?php if ($row['ml_status'] === 'in_transit') { ?>
@@ -439,7 +451,7 @@ include_once('../../mypage/_head.php');
       <?php } elseif ($row['ml_read_datetime']) { ?>
        도착함 · 읽음
       <?php } else { ?>
-       도착함 · <span class="ui-btn small point">읽지 않음</span>
+       도착함 · <strong class="rm-state" data-mail-unread>읽지 않음</strong>
       <?php } ?>
      </td>
     </tr>
@@ -448,5 +460,7 @@ include_once('../../mypage/_head.php');
   </table>
  </section>
  <?php endif; ?>
+<?php if (!$mail_fragment): ?>
+ <?php if ($action !== 'view' && $action !== 'write') include __DIR__.'/popup.php'; ?>
 </main>
-<?php include_once('../../mypage/_tail.php'); ?>
+<?php include_once('../../mypage/_tail.php'); endif; ?>

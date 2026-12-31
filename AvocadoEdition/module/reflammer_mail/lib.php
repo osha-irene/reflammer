@@ -12,6 +12,15 @@ function reflammer_mail_add_stylesheet() {
     $added = true;
 }
 
+function reflammer_mail_is_detail_fragment($is_detail) {
+    if (!$is_detail || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') return false;
+    header('Cache-Control: private, no-store');
+    header('Vary: X-Reflammer-Mail-View', false);
+    if (($_SERVER['HTTP_X_REFLAMMER_MAIL_VIEW'] ?? '') !== 'detail') return false;
+    header('X-Reflammer-Mail-View: detail');
+    return true;
+}
+
 // $_POST/$_GET 는 common.php 에서 이미 addslashes 되어 있다.
 // 저장 전 1회 stripslashes 후 sql_real_escape_string 만 적용한다.
 function reflammer_mail_input($raw) { return stripslashes((string)$raw); }

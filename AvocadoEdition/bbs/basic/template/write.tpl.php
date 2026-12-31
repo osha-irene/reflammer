@@ -14,7 +14,7 @@ if (!defined('_GNUBOARD_')) exit; // 개별 페이지 접근 불가
  */
 ?>
 
-<div class="frame-theme-BODY">
+<div class="frame-theme-BODY rf-basic-write">
 	<div class="inner">
 
 		<?php if ($board['bo_content_head']) { ?>

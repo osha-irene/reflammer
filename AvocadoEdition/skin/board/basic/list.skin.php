@@ -8,7 +8,8 @@ $category_list = get_category_list($bo_table, $sca);
 add_stylesheet('<link rel="stylesheet" href="'.$board_skin_url.'/style.css">', 0);
 ?>
 
-<div class="frame-theme-BODY">
+<?php $rf_board_design = function_exists('get_slot_theme') && get_slot_theme('menu') === 'reflammer'; ?>
+<div class="frame-theme-BODY rf-basic-list">
 	<div class="inner">
 
 		<?php  if($board['bo_content_head']) { ?>
@@ -43,11 +44,11 @@ add_stylesheet('<link rel="stylesheet" href="'.$board_skin_url.'/style.css">', 0
 			<table class="board-list theme-list">
 				<caption><?php echo $board['bo_subject'] ?> 목록</caption>
 				<colgroup>
-					<col style="width: 80px;" />
+					<col class="rf-board-col-num"<?php if (!$rf_board_design) echo ' style="width: 80px;"'; ?> />
 					<col />
-					<col style="width: 120px;" />
-					<col style="width: 120px;" />
-					<col style="width: 100px;" />
+					<col class="rf-board-col-author"<?php if (!$rf_board_design) echo ' style="width: 120px;"'; ?> />
+					<col class="rf-board-col-date"<?php if (!$rf_board_design) echo ' style="width: 120px;"'; ?> />
+					<col class="rf-board-col-hit"<?php if (!$rf_board_design) echo ' style="width: 100px;"'; ?> />
 				</colgroup>
 				<thead>
 				<tr>
@@ -78,7 +79,7 @@ add_stylesheet('<link rel="stylesheet" href="'.$board_skin_url.'/style.css">', 0
 						echo $list[$i]['icon_reply'];
 						if ($is_category && $list[$i]['ca_name']) {
 						 ?>
-						<a href="<?php echo $list[$i]['ca_name_href'] ?>" class="bo_cate_link" style="font-weight: 600; color: #a9cfff;">[<?php echo $list[$i]['ca_name'] ?>] </a>
+						<a href="<?php echo $list[$i]['ca_name_href'] ?>" class="bo_cate_link"<?php if (!$rf_board_design) echo ' style="font-weight: 600; color: #a9cfff;"'; ?>>[<?php echo $list[$i]['ca_name'] ?>] </a>
 						<?php } ?>
 
 						<a href="<?php echo $list[$i]['href'] ?>">
@@ -90,7 +91,7 @@ add_stylesheet('<link rel="stylesheet" href="'.$board_skin_url.'/style.css">', 0
 						// if ($list[$i]['link']['count']) { echo '['.$list[$i]['link']['count']}.']'; }
 						// if ($list[$i]['file']['count']) { echo '<'.$list[$i]['file']['count'].'>'; }
 
-						if (isset($list[$i]['icon_new'])) echo $list[$i]['icon_new'];
+						if (!empty($list[$i]['icon_new'])) echo $rf_board_design ? '<span class="rf-board-new"><span aria-hidden="true">N</span><span class="sound_only">새글</span></span>' : $list[$i]['icon_new'];
 						if (isset($list[$i]['icon_secret'])) echo $list[$i]['icon_secret'];
 						 ?>
 					</td>
@@ -107,8 +108,8 @@ add_stylesheet('<link rel="stylesheet" href="'.$board_skin_url.'/style.css">', 0
 			<?php if ($list_href || $is_checkbox || $write_href) { ?>
 			<div class="bo_fx">
 				<?php if ($list_href || $write_href) { ?>
-					<?php if ($list_href) { ?><a href="<?php echo $list_href ?>" class="btn-design">목록</a><?php } ?>
-					<?php if ($write_href) { ?><a href="<?php echo $write_href ?>" class="btn-design">글쓰기</a><?php } ?>
+					<?php if ($list_href) { ?><a href="<?php echo $list_href ?>" class="<?php echo $rf_board_design ? 'ui-btn' : 'btn-design'; ?>">목록</a><?php } ?>
+					<?php if ($write_href) { ?><a href="<?php echo $write_href ?>" class="<?php echo $rf_board_design ? 'ui-btn' : 'btn-design'; ?>">글쓰기</a><?php } ?>
 				<?php } ?>
 			</div>
 			<?php } ?>
@@ -144,7 +145,7 @@ add_stylesheet('<link rel="stylesheet" href="'.$board_skin_url.'/style.css">', 0
 			</select>
 			<label for="stx" class="sound_only">검색어<strong class="sound_only"> 필수</strong></label>
 			<input type="text" name="stx" value="<?php echo stripslashes($stx) ?>" required id="stx" class="frm_input required" size="15" maxlength="20">
-			<button type="submit">SEARCH</button>
+			<button type="submit"<?php if ($rf_board_design) echo ' class="ui-btn" aria-label="검색"'; ?>>SEARCH</button>
 			</form>
 		</fieldset>
 		<!-- } 게시판 검색 끝 -->

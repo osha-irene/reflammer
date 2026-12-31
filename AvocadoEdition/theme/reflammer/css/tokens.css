@@ -2,6 +2,7 @@
 :root {
     --rf-ink: var(--d-color_default, #493b2f);
     --rf-paper: var(--d-box_style, #f7f0e0);
+    --rf-neutral-paper: var(--rf-paper);
     --rf-light: var(--d-input_bak, #faf4e7);
     --rf-line: var(--d-box_style-2, #c9b795);
     --rf-brass: var(--d-btn_etc-2, #b6a37d);
@@ -19,6 +20,11 @@
     --rf-shadow: 0 4px 12px rgb(76 56 39 / 10%);
     --rf-serif: "Noto Serif KR", "Batang", "AppleMyungjo", serif;
     --rf-sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@supports (color: oklab(from red l a b)) {
+    :root {
+        --rf-neutral-paper: oklab(from var(--rf-paper) calc(l + 0.016) calc(a * 0.53) calc(b * 0.53));
+    }
 }
 @supports (color: color-mix(in srgb, black, white)) {
     :root {

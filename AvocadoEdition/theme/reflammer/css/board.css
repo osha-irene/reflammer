@@ -1,0 +1,100 @@
+/* Basic BBS only. The root theme still supplies the forms, buttons and list controls. */
+.rf-basic-list .board-category a,
+.rf-basic-list #bo_list .board-list a,
+.rf-basic-list #bo_sch button::before { color: var(--rf-ink); }
+.rf-basic-list #bo_sch button.ui-btn {
+    background: var(--d-btn_default-1, var(--rf-light));
+    border: 1px solid var(--d-btn_default-2, var(--rf-line));
+}
+.rf-basic-list #bo_sch button.ui-btn:hover::before { color: var(--rf-accent); }
+.rf-basic-list .board-category .selected a,
+.rf-basic-list #bo_list .board-list .bo_cate_link { color: var(--rf-accent); font-weight: 600; }
+.rf-basic-list .board-category .selected a { text-decoration: underline; text-underline-offset: .25em; }
+.rf-basic-list #bo_list .board-list { border-collapse: collapse; }
+.rf-basic-list #bo_list .board-list :is(th, td) {
+    vertical-align: middle;
+    height: auto;
+    padding-block: .65em;
+    border-block-end: 1px solid var(--rf-line);
+}
+.rf-basic-list #bo_list .board-list thead th {
+    background: var(--d-list_header, var(--rf-walnut));
+    color: var(--d-list_header-1, var(--rf-on-primary));
+    font-family: var(--rf-serif);
+    text-align: center;
+}
+.rf-basic-list #bo_list .board-list tbody td { background: var(--rf-paper); color: var(--rf-ink); }
+.rf-basic-list #bo_list .board-list .bo_notice td { background: var(--rf-soft); }
+.rf-basic-list #bo_list .board-list .bo_notice .td_subject { font-weight: 600; }
+.rf-basic-list #bo_list .board-list .td_subject { text-align: start; }
+.rf-basic-list #bo_list .board-list tbody td { overflow-wrap: anywhere; }
+@media (min-width: 1001px) {
+    /* Keep the short metadata columns compact and give the title the remaining width. */
+    .rf-basic-list #bo_list .board-list { table-layout: fixed; }
+    .rf-basic-list .rf-board-col-num { width: 4.5em; }
+    .rf-basic-list .rf-board-col-author { width: 14%; }
+    .rf-basic-list .rf-board-col-date { width: 7.5em; }
+    .rf-basic-list .rf-board-col-hit { width: 4.5em; }
+}
+@media (max-width: 1000px) {
+    .rf-basic-list #bo_list .board-list tbody tr {
+        background: var(--rf-paper);
+        border-bottom: 1px solid var(--rf-line);
+    }
+    .rf-basic-list #bo_list .board-list tbody tr.bo_notice { background: var(--rf-soft); }
+    .rf-basic-list #bo_list .board-list tbody td { background: transparent; border: 0; }
+    .rf-basic-list #bo_list .board-list .bo_notice .td_num {
+        display: inline-block;
+        padding-block-end: 0;
+        font-weight: 700;
+    }
+}
+.rf-basic-list #bo_list .rf-board-new {
+    margin-inline-start: .3em;
+    color: var(--rf-accent);
+    font: 700 12px/1.3 var(--rf-sans);
+}
+.rf-basic-list #bo_sch :is(select, input[type="text"]) {
+    background: var(--rf-light);
+    color: var(--rf-ink);
+    max-width: 100%;
+}
+.rf-basic-read #bo_v {
+    background: var(--rf-paper);
+    color: var(--rf-ink);
+    padding: clamp(14px, 3vw, 32px);
+    border: 1px solid var(--rf-line);
+    box-shadow: var(--rf-shadow);
+}
+.rf-basic-read #bo_v_title {
+    border-color: var(--rf-line);
+    font: 700 clamp(20px, 2vw, 22px)/1.45 var(--rf-serif);
+    overflow-wrap: anywhere;
+}
+.rf-basic-read #bo_v_title .frm-theme-COMMENT { background: transparent; color: inherit; border: 0; box-shadow: none; }
+.rf-basic-read #bo_v_info { color: var(--rf-accent); font-size: 12px; }
+.rf-basic-read #bo_v_atc { padding-inline: 0; }
+.rf-basic-read #bo_v #bo_v_con,
+.rf-basic-read #bo_vc > article > p,
+.rf-basic-read #bo_vc_w textarea,
+.rf-basic-write #bo_w textarea {
+    font: 14px/1.7 var(--rf-sans);
+    overflow-wrap: anywhere;
+}
+.rf-basic-read #bo_v #bo_v_con { text-align: start; }
+.rf-basic-read #bo_v #bo_v_con img { max-width: 100%; height: auto; }
+.rf-basic-read #bo_vc,
+.rf-basic-read #bo_vc > article,
+.rf-basic-read #bo_v_bot { border-block-start: 1px solid var(--rf-line); }
+.rf-basic-read #bo_v_bot { padding-block-start: 12px; }
+.rf-basic-read #bo_vc a:not(.ui-btn) { color: var(--rf-ink); }
+.rf-basic-read #bo_vc > article > p a:not(.ui-btn):is(:link, :visited) { color: var(--rf-link); }
+.rf-basic-read #bo_vc > article > p a:not(.ui-btn):is(:hover, :active) { color: var(--rf-link-hover); }
+.rf-basic-write #bo_w .theme-form th { font-family: var(--rf-serif); }
+.rf-basic-write #bo_w input[type="checkbox"], .rf-basic-read #bo_vc_w input[type="checkbox"] { accent-color: var(--rf-primary); }
+:is(.rf-basic-read #bo_v, .rf-basic-write #bo_w, .rf-basic-list .bo_fx) .ui-btn:not(.ico) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: normal;
+}
