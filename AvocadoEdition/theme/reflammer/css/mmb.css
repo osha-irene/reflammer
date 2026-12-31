@@ -17,6 +17,17 @@
     overflow-wrap: anywhere;
 }
 #log_list .item-comment .co-content .original_comment_area { line-height: 1.8; }
+#log_list .item-comment .co-header p > strong > a {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.25em;
+    vertical-align: middle;
+    max-width: 100%;
+}
+#log_list .item-comment .co-header p > strong > a > i {
+    display: flex;
+    align-items: center;
+}
 #log_list .co-header .ui-side-icon { max-height: 24px; max-width: 24px; object-fit: contain; }
 #log_list .item-comment-form-box .bo_vc_w { padding: 10px; background: var(--rf-soft); border: 1px solid var(--rf-line); }
 #log_list .bo_vc_w .input-comment textarea { min-height: 90px; padding: 10px; line-height: 1.6; resize: vertical; }

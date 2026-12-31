@@ -11,27 +11,67 @@
 }
 .rf-roster .rf-houses.rf-single { grid-template-columns: minmax(0,1fr); }
 .rf-roster .memberWrap > .member-box { display: block; min-width: 0; text-align: center; }
-.rf-roster :is(.title,.ml-npc-label) {
+.rf-roster .member-box > :is(.title, .ml-npc-label) {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 46px;
-    font: 600 17px/1.4 var(--rf-serif);
-    padding: 8px;
-    background: var(--rf-paper);
-    border-block: 1px solid var(--rf-brass);
-    margin: 0 0 16px;
+    margin: 0 0 18px;
+    font: 600 21px/1.4 var(--rf-serif);
 }
-.rf-roster .ui-side-icon { width: 40px; height: 40px; object-fit: contain; }
-.rf-roster .ml-npc-section { margin-block: 20px; }
-.rf-roster .ml-npc-section .ui-thumb-grid { display: flex; flex-wrap: wrap; justify-content: center; }
-.rf-roster .ui-thumb-grid > li { min-width: 0; max-width: 100%; }
+.rf-roster .member-box > .title { flex-direction: column; }
+.rf-roster .rf-crest { width: min(108px, 100%); height: 108px; }
+.rf-roster .rf-crest .ui-side-icon { width: 100%; height: 100%; object-fit: contain; }
+.rf-roster .member-box > .title::after {
+    content: "";
+    width: min(176px, 90%);
+    border-bottom: 1px solid var(--rf-line);
+}
+.rf-roster .ml-npc-section { margin-block: 44px; }
+.rf-roster .member-box > .ml-npc-label { font-size: 25px; white-space: nowrap; }
+.rf-roster .ml-npc-label::before,
+.rf-roster .ml-npc-label::after {
+    content: "";
+    flex: 0 1 200px;
+    border-bottom: 1px solid var(--rf-line);
+}
+/* Keep the former grid track widths while centering incomplete rows. */
+.rf-roster .ui-thumb-grid {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--rf-gap, 12px);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.rf-roster .ui-thumb-grid > li {
+    min-width: 0;
+    max-width: 100%;
+    width: calc(var(--rf-thumb-width) + 30px);
+}
+.rf-roster .rf-houses .ui-thumb-grid > li {
+    /* atan2/tan converts the length ratio to a number in older browsers. */
+    --rf-fit: max(1, round(down, tan(atan2(100cqi + 12px, var(--rf-thumb-width) + 12px)), 1));
+    --rf-columns: var(--rf-fixed, min(var(--rf-fit), var(--rf-count, var(--rf-fit))));
+    width: min(var(--rf-limit, 100%), (100% + 12px) / var(--rf-columns) - 12px);
+}
+.rf-roster .ui-thumb-grid > li.no-data { width: 100%; }
 .rf-roster .ui-thumb-grid .ui-thumb-item {
     padding: 8px;
     box-shadow: var(--rf-shadow);
-    border: 1px solid var(--rf-line);
+    border: 1px solid transparent;
+    border-radius: 0;
     background-color: var(--rf-paper);
+}
+.rf-roster .ui-thumb-item::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 22px solid transparent;
+    border-image: url("../assets/frame-9slice.png") 128 stretch;
+    pointer-events: none;
 }
 .rf-roster .ui-thumb-grid .ui-thumb-item:focus-within,
 .rf-roster .ui-thumb-grid .ui-thumb-item:hover { border-color: var(--rf-accent); }
@@ -40,40 +80,44 @@
 .rf-roster .ui-thumb img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
 .rf-roster .ui-profile { padding: 9px 1px 2px; overflow-wrap: anywhere; line-height: 1.6; }
 .rf-roster .send_memo { font: 600 14px/1.6 var(--rf-serif); color: var(--rf-ink); }
+.rf-roster .ui-profile > .send_memo { display: block; height: 1lh; }
+.rf-roster .ui-profile > .send_memo > strong {
+    display: block;
+    font: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 .rf-roster .rf-missing { font-size: 12px; }
 .rf-roster .no-data { padding-block: 20px; line-height: 1.6; background: var(--rf-paper); }
 @container roster (width < 1160px) {
-    .rf-roster .rf-houses:not(.rf-single) .ui-thumb-grid {
-        grid-template-columns: minmax(0, 164px);
-        justify-content: center;
+    .rf-roster .rf-houses:not(.rf-single) .ui-thumb-grid > li:not(.no-data) {
+        --rf-limit: 164px;
+        --rf-columns: 1;
     }
 }
-@container roster (width < 820px) {
+@container roster (540px <= width < 820px) {
     .rf-roster .memberWrap.rf-houses:not(.rf-single) { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .rf-roster .rf-houses:not(.rf-single) .ui-thumb-grid { grid-template-columns: repeat(2, minmax(0, 164px)); }
+    .rf-roster .rf-houses:not(.rf-single) .ui-thumb-grid > li:not(.no-data) { --rf-columns: 2; }
 }
 @container roster (width < 540px) {
     .rf-roster .memberWrap.rf-houses:not(.rf-single) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px 8px;
     }
-    .rf-roster .memberWrap :is(.member-box, .ml-npc-section) > .ui-thumb-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .rf-roster .ui-thumb-grid { --rf-gap: 6px; }
+    .rf-roster .ml-npc-section .ui-thumb-grid > li,
+    .rf-roster .rf-single .ui-thumb-grid > li:not(.no-data) { width: calc(50% - 3px); }
+    .rf-roster .ml-npc-section { margin-block: 24px; }
+    .rf-roster .member-box > :is(.title, .ml-npc-label) {
         gap: 6px;
-    }
-    .rf-roster .member-box.ml-npc-section .ui-thumb-grid > li { width: 100%; }
-    .rf-roster .ml-npc-section { margin-block: 12px; }
-    .rf-roster :is(.title, .ml-npc-label) {
-        min-height: 0;
-        gap: 6px;
-        margin-bottom: 7px;
-        padding: 5px 3px;
-        font-size: 14px;
+        margin-bottom: 12px;
+        font-size: 16px;
         overflow-wrap: anywhere;
     }
-    .rf-roster .ui-side-icon { flex: none; width: 1.25em; height: 1.25em; }
-    .rf-roster .ui-thumb-grid .ui-thumb-item { padding: 3px; }
+    .rf-roster .rf-crest { width: 76px; height: 76px; }
+    .rf-roster .ui-thumb-grid .ui-thumb-item { padding: 6px; }
+    .rf-roster .ui-thumb-item::after { border-width: 17px; }
     .rf-roster .ui-profile { padding: 4px 1px 1px; }
     .rf-roster .send_memo { font-size: 12px; line-height: 1.35; }
     .rf-roster .no-data { padding: 8px 4px; }
@@ -264,5 +308,5 @@
 #mv_relation_area .rm-name { padding: 0; font-family: var(--rf-serif); }
 #mv_relation_area .rm-like-style { position: static; margin-top: 8px; overflow: hidden; }
 #mv_relation_area .relation-member-list .memo { line-height: 1.65; padding: 0; background: none; border: 0; }
-#mv_relation_area .rm-like-style i:not(.txt-point)::before { content: "♡"; font-family: var(--rf-sans); }
-#mv_relation_area .rm-like-style i.txt-point::before { content: "♥"; font-family: var(--rf-sans); }
+#mv_relation_area .rm-like-style i:not(.txt-point)::before { content: "??; font-family: var(--rf-sans); }
+#mv_relation_area .rm-like-style i.txt-point::before { content: "??; font-family: var(--rf-sans); }

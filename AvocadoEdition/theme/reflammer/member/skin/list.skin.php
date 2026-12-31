@@ -12,17 +12,17 @@ if (!isset($npc_mode))          $npc_mode          = 'split';
 if (!isset($npc_pos))           $npc_pos           = 'top';
 if (!isset($npc_list))          $npc_list          = array();
 
-if ($member_grid_mode === 'fixed') {
-    $grid_tpl = 'repeat('.(int)$member_grid_count.', minmax(0,1fr))';
-} else {
-    $grid_tpl = 'repeat('.htmlspecialchars($member_grid_mode, ENT_QUOTES).', minmax('.(int)$member_thumb_w.'px, 1fr))';
-}
-
 /** 캐릭터 목록을 그리드 ul 로 렌더링 */
-$rf_render_grid = static function ($ch_list) use ($member_thumb_w, $member_thumb_h, $_view_time) {
-    echo '<ul class="ui-thumb-grid">';
+$rf_render_grid = static function ($ch_list) use ($member_thumb_w, $member_thumb_h, $member_grid_mode, $member_grid_count, $_view_time) {
+    $columns = '';
+    if ($member_grid_mode === 'fixed') {
+        $columns = '--rf-fixed:'.max(1, (int)$member_grid_count);
+    } elseif ($member_grid_mode === 'auto-fit') {
+        $columns = '--rf-count:'.max(1, count($ch_list));
+    }
+    echo '<ul class="ui-thumb-grid" style="'.$columns.';">';
     if (count($ch_list) === 0) {
-        echo '<li class="no-data" style="grid-column:1/-1;">등록된 멤버가 없습니다.</li>';
+        echo '<li class="no-data">등록된 멤버가 없습니다.</li>';
     } else {
         foreach ($ch_list as $ch) { ?>
         <li>
@@ -38,7 +38,8 @@ $rf_render_grid = static function ($ch_list) use ($member_thumb_w, $member_thumb
                 </div>
                 <div class="ui-profile">
                     <a href="<?php echo G5_BBS_URL?>/memo_form.php?me_recv_mb_id=<?php echo $ch['mb_id']?>" class='send_memo'>
-                        <strong><?php echo htmlspecialchars($ch['ch_name'], ENT_QUOTES)?></strong>
+                        <?php $name = htmlspecialchars($ch['ch_name'], ENT_QUOTES); ?>
+                        <strong title="<?php echo $name; ?>"><?php echo $name; ?></strong>
                     </a>
                     <?php if (function_exists('mdl_apply_filters')) echo mdl_apply_filters('member_list_item_extra', '', array('ch' => $ch)); ?>
                 </div>
@@ -49,18 +50,7 @@ $rf_render_grid = static function ($ch_list) use ($member_thumb_w, $member_thumb
     echo '</ul>';
 };
 ?>
-<style>
-.rf-roster .ui-thumb-grid {
-    display: grid;
-    grid-template-columns: <?php echo $grid_tpl; ?>;
-    gap: 12px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-.rf-roster .ml-npc-section .ui-thumb-grid > li { width: <?php echo (int)$member_thumb_w + 30; ?>px; }
-</style>
-<div class="rf-roster">
+<div class="rf-roster" style="--rf-thumb-width: <?php echo max(1, (int)$member_thumb_w); ?>px;">
 
 <?php
 
@@ -94,8 +84,9 @@ $_npc_show_separate = (count($npc_list) > 0) && (
 <div class="member-box">
     <?php if (!empty($side[$i]['si_name'])) {
         echo "<div class='title'>";
+        echo '<span class="rf-crest" aria-hidden="true">';
         if (!empty($side[$i]['si_id']) && function_exists('get_side_icon')) echo get_side_icon($side[$i]['si_id']);
-        echo htmlspecialchars($side[$i]['si_name'], ENT_QUOTES)."</div>";
+        echo "</span>".htmlspecialchars($side[$i]['si_name'], ENT_QUOTES)."</div>";
     } ?>
     <?php $rf_render_grid($ch_list); ?>
 </div>
@@ -113,6 +104,27 @@ $_npc_show_separate = (count($npc_list) > 0) && (
 </div>
 
 <script>
+(() => {
+    const names = document.querySelectorAll('.rf-roster .ui-profile > .send_memo > strong');
+    function fitName(name) {
+        name.style.fontSize = '';
+        if (!name.clientWidth || name.scrollWidth <= name.clientWidth) return;
+        const size = parseFloat(getComputedStyle(name).fontSize);
+        name.style.fontSize = Math.max(11, Math.floor(size * name.clientWidth / name.scrollWidth)) + 'px';
+    }
+    const fitAll = () => names.forEach(fitName);
+    if (window.ResizeObserver) {
+        const observer = new ResizeObserver(entries => {
+            entries.forEach(entry => fitName(entry.target.firstElementChild));
+        });
+        names.forEach(name => observer.observe(name.parentElement));
+    } else {
+        fitAll();
+        window.addEventListener('resize', fitAll);
+    }
+    if (document.fonts) document.fonts.ready.then(fitAll);
+})();
+
 $('.send_memo').on('click', function() {
     var target = $(this).attr('href');
     window.open(target, 'memo', "width=500, height=300");
