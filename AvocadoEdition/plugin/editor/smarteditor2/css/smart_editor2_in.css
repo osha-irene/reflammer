@@ -8,6 +8,7 @@
 /* Nanum Myeongjo */
 @import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
 
+html.single:before { display:none !important; }
 
 /* NHN Web Standardization Team (http://html.nhndesign.com/) HHJ 090226 */
 /* COMMON */
