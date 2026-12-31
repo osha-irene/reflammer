@@ -8,7 +8,14 @@
 #body .inventory-list > li { margin: 0; }
 #body .inventory-list .no-data { grid-column: 1/-1; }
 #shop_page #shop_item_list > ul { grid-template-columns: repeat(auto-fill, minmax(min(80px,100%),1fr)); gap: 16px 12px; }
-#shop_page #shop_item_list li { width: 100%; max-width: 110px; margin: 0; }
+/* The square thumbnail and wrapped label need more than the configured fixed row height. */
+#shop_page #shop_item_list > ul > li {
+    width: 100%;
+    max-width: 110px;
+    margin: 0;
+    height: auto;
+    overflow: visible;
+}
 #shop_page #shop_item_list a { color: var(--rf-ink); }
 #shop_page #shop_item_list li span { white-space: normal; overflow-wrap: anywhere; margin-top: 6px; line-height: 1.45; }
 #body .inventory-list .item-box, #shop_page #shop_item_list li a > img, #item_simple_viewer .item-thumb, .rm-shell .rf-inset-slot {
@@ -44,11 +51,6 @@
 #shop_cate li .ui-btn { background: transparent; color: var(--rf-ink); border: 0; border-radius: 0; }
 #shop_cate li .ui-btn.point { border-bottom: 2px solid var(--rf-accent); font-weight: bold; }
 @media (max-width: 640px) {
-    /* The list's configured desktop row height can clip a mobile card. */
-    #shop_page #shop_item_list > ul > li {
-        height: auto;
-        overflow: visible;
-    }
     #shop_page #shop_item_list > ul > li > a > span {
         overflow: visible;
         text-overflow: clip;
